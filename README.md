@@ -1,6 +1,6 @@
 # Epidural RCT Proforma (PWA)
 
-Offline data-entry app for Dr Okafor's study: *Comparative study of Bupivacaine plus Fentanyl versus Bupivacaine plus Tramadol for epidural labour analgesia: a randomized controlled study* (Appendix IV proforma, pages 38-43).
+Offline data-entry app for Dr Okafor's study (now with a third arm, Bupivacaine only): *Comparative study of Bupivacaine plus Fentanyl versus Bupivacaine plus Tramadol for epidural labour analgesia: a randomized controlled study* (Appendix IV proforma, pages 38-43).
 
 ## Install on phones
 A PWA must be served over HTTPS to be installable and work offline. Put these 6 files in any static host
@@ -29,7 +29,7 @@ Handwritten additions included: parity, gestational age (weeks), cervical dilata
 MAP and RR rows in the haemodynamic table.
 
 ## Coding decisions to confirm
-- Study group: 1 = Bupivacaine + Fentanyl, 2 = Bupivacaine + Tramadol.
+- Study group: 1 = Bupivacaine + Fentanyl, 2 = Bupivacaine + Tramadol, 3 = Bupivacaine only.
 - Tribe: 1 Igbo, 2 Yoruba, 3 Hausa, 4 Other (specify) - the proforma leaves tribe as free text.
 - Max sensory level: 1-12 = T1-T12, 13 = L1, 14 = L2 (lower number = higher block).
 - Bromage (Breen): 1-6 = grades I-VI.

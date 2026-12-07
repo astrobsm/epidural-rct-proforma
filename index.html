@@ -100,7 +100,7 @@ code{overflow-wrap:anywhere;font-size:13px}
 </head>
 <body>
 <div class="stick"><header class="top"><div class="row">
-  <h1>Epidural RCT Proforma <small>Bupivacaine + Fentanyl vs Bupivacaine + Tramadol for labour analgesia</small></h1>
+  <h1>Epidural RCT Proforma <small>Bupivacaine + Fentanyl vs Bupivacaine + Tramadol vs Bupivacaine only, labour analgesia</small></h1>
   <span class="save" id="saveState"></span>
   <button class="tb" id="bHome">Records</button>
   <button class="tb" id="bExport">Export</button>
@@ -125,7 +125,7 @@ const S=[
  {id:'enrol',title:'Personal information',sub:'Items 1–15 of the proforma, plus parity and gestational age (handwritten additions).',items:[
   F('date_enrol','Date of data collection','date'),
   F('serial_no','Serial number','text',{req:1}),
-  F('group','Study group','cat',{o:[[1,'Bupivacaine + Fentanyl'],[2,'Bupivacaine + Tramadol']],wide:1}),
+  F('group','Study group','cat',{o:[[1,'Bupivacaine + Fentanyl'],[2,'Bupivacaine + Tramadol'],[3,'Bupivacaine only']],wide:1}),
   F('ward','Ward','text'),
   F('address','Address','long',{wide:1}),
   F('tribe','Tribe','cat',{o:[[1,'Igbo'],[2,'Yoruba'],[3,'Hausa'],[4,'Other']]}),
@@ -243,9 +243,9 @@ function renderList(){view='list';$('#chips').classList.add('hide');
  const rows=recs.filter(r=>!q||[r.v.serial_no,r.v.ward,r.v.diagnosis].join(' ').toLowerCase().includes(q)).sort((a,b)=>String(a.v.serial_no||'').localeCompare(String(b.v.serial_no||''),undefined,{numeric:true}));
  const g=k=>recs.filter(r=>r.v.group==k).length;
  main.innerHTML=`${mode!=='idb'?`<div class="banner">This browser is not allowing permanent storage here (${mode==='ls'?'using basic storage':'data held in memory only'}). Export a JSON backup after every session.</div>`:''}
- <div class="card"><h2>Study records</h2><p class="sub">${recs.length} patient${recs.length===1?'':'s'} entered · Bupivacaine + Fentanyl: ${g(1)} · Bupivacaine + Tramadol: ${g(2)}${dirH?` · Saving to folder <b>${esc(dirH.name)}</b>${dirOK?'':' (tap Export to reconnect)'}`:''}</p>
+ <div class="card"><h2>Study records</h2><p class="sub">${recs.length} patient${recs.length===1?'':'s'} entered · Bupivacaine + Fentanyl: ${g(1)} · Bupivacaine + Tramadol: ${g(2)} · Bupivacaine only: ${g(3)}${dirH?` · Saving to folder <b>${esc(dirH.name)}</b>${dirOK?'':' (tap Export to reconnect)'}`:''}</p>
  <div class="bar"><button class="btn p" id="bNew">+ New patient</button><input type="text" id="q" placeholder="Search serial no, ward, diagnosis" value="${esc(main.dataset.q||'')}"></div>
- ${rows.length?`<table class="list"><thead><tr><th>Serial no</th><th>Group</th><th class="hm">Date</th><th>Complete</th><th class="hm">Last saved</th></tr></thead><tbody>${rows.map(r=>`<tr class="rw" data-id="${esc(r.id)}"><td><b>${esc(r.v.serial_no||'(no serial)')}</b></td><td>${r.v.group==1?'Bup + Fentanyl':r.v.group==2?'Bup + Tramadol':'<span class="note">not set</span>'}</td><td class="hm">${esc(r.v.date_enrol||'')}</td><td><div class="meter"><i style="width:${compl(r)}%"></i></div><span class="note">${compl(r)}%</span></td><td class="hm note">${esc(new Date(r.updated).toLocaleString())}</td></tr>`).join('')}</tbody></table>`:`<div class="empty">${recs.length?'No record matches the search.':'No patients yet. Tap “New patient” to start the first proforma.'}</div>`}
+ ${rows.length?`<table class="list"><thead><tr><th>Serial no</th><th>Group</th><th class="hm">Date</th><th>Complete</th><th class="hm">Last saved</th></tr></thead><tbody>${rows.map(r=>`<tr class="rw" data-id="${esc(r.id)}"><td><b>${esc(r.v.serial_no||'(no serial)')}</b></td><td>${r.v.group==1?'Bup + Fentanyl':r.v.group==2?'Bup + Tramadol':r.v.group==3?'Bup only':'<span class="note">not set</span>'}</td><td class="hm">${esc(r.v.date_enrol||'')}</td><td><div class="meter"><i style="width:${compl(r)}%"></i></div><span class="note">${compl(r)}%</span></td><td class="hm note">${esc(new Date(r.updated).toLocaleString())}</td></tr>`).join('')}</tbody></table>`:`<div class="empty">${recs.length?'No record matches the search.':'No patients yet. Tap “New patient” to start the first proforma.'}</div>`}
  </div>`;
  $('#bNew').onclick=newRec;
  $('#q').oninput=e=>{main.dataset.q=e.target.value;const p=e.target.selectionStart;renderList();const n=$('#q');n.focus();n.setSelectionRange(p,p)};
@@ -314,7 +314,7 @@ function buildCSV(rows){const q=s=>'"'+clean(s).replace(/"/g,'""')+'"';
  return VARS.map(f=>f.k).join(',')+'\r\n'+rows.map(r=>VARS.map(f=>{const x=r[f.k];if(x===undefined||x===null||x==='')return '';const t=vtype(f);if(t==='str')return q(x);if(t==='num')return isFinite(+x)?String(+x):'';return clean(x)}).join(',')).join('\r\n')+'\r\n'}
 function spsq(s){return "'"+asc(s).replace(/'/g,"''")+"'"}
 function buildSPS(rows,csvName,savName){const w=strWidths(rows);const L=[];
- L.push('* Encoding: UTF-8.','* SPSS syntax for the Epidural labour analgesia RCT (Bupivacaine+Fentanyl vs Bupivacaine+Tramadol).',`* Generated ${new Date().toLocaleString()} for ${rows.length} cases.`,'* STEP 1: put this .sps file and the .csv in the same folder and set the folder path on the next line.','* STEP 2: Run > All.',
+ L.push('* Encoding: UTF-8.','* SPSS syntax for the Epidural labour analgesia RCT (Bupivacaine+Fentanyl vs Bupivacaine+Tramadol vs Bupivacaine only).',`* Generated ${new Date().toLocaleString()} for ${rows.length} cases.`,'* STEP 1: put this .sps file and the .csv in the same folder and set the folder path on the next line.','* STEP 2: Run > All.',
  "CD 'C:\\EpiduralRCT'.",'',`GET DATA /TYPE=TXT /FILE='${csvName}' /ENCODING='UTF8' /DELCASE=LINE /DELIMITERS="," /QUALIFIER='"' /ARRANGEMENT=DELIMITED /FIRSTCASE=2 /VARIABLES=`);
  for(const f of VARS){const t=vtype(f);L.push('  '+f.k+' '+(t==='str'?'A'+w[f.k]:t==='date'?'SDATE10':t==='time'?'TIME5':`F8.${decs(f)}`))}
  L.push('.','EXECUTE.','','VARIABLE LABELS');
@@ -346,7 +346,7 @@ function buildSAV(rows){
  const now=new Date(),MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
  str('$FL2',4);str('@(#) SPSS DATA FILE - Epidural RCT PWA',60);i32(2,nseg,0,0,rows.length);f64(100);
  str(`${pad(now.getDate())} ${MON[now.getMonth()]} ${pad(now.getFullYear()%100)}`,9);str(`${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`,8);
- str('Bupivacaine+Fentanyl vs Bupivacaine+Tramadol epidural RCT',64);str('',3);
+ str('Bup+Fentanyl vs Bup+Tramadol vs Bup only epidural RCT',64);str('',3);
  const idx={};let pos=1;
  for(const f of VARS){const t=vtype(f);idx[f.k]=pos;pos+=segs(f);
   const fmtc=t==='str'?(1<<16)|(w[f.k]<<8):t==='date'?(39<<16)|(10<<8):t==='time'?(21<<16)|(5<<8):(5<<16)|(8<<8)|decs(f);
