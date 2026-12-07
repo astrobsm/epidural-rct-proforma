@@ -36,3 +36,13 @@ MAP and RR rows in the haemodynamic table.
 - Nausea/vomiting score 3 is printed cut off on the proforma; labelled "more than one episode of vomiting".
 - Satisfaction: 7 = Very satisfied ... 1 = Strongly dissatisfied.
 - Time fields are clock times (HH:MM); sensory onset times are in seconds as on the form.
+
+## Statistical analysis (Analysis button)
+Runs the proposal's analysis plan on the records on that device, fully offline, organised by the 5 specific objectives:
+Shapiro-Wilk normality per group; mean +/- SD or median (IQR); one-way ANOVA (Bonferroni post hoc, 95% CI) or Kruskal-Wallis
+(Dunn post hoc, Bonferroni-adjusted); Pearson chi-square or Fisher's exact (Freeman-Halton; Monte Carlo 10,000 tables beyond 2 x 4);
+two-tailed, alpha 0.05. Ends with the decision on the null hypothesis (primary outcome = hourly NRS from 60 min).
+"Use demo data" shows the output on 90 simulated patients without touching real records. "Download report" saves the full output as HTML.
+All tests were checked against SciPy / scikit-posthocs (76/76 reference checks match).
+New fields for the analysis: Mode of delivery (objective 3) and an automatic total rescue dose (sum of the numbers typed in the top-up dose column).
+Source: src/app.html + src/stats.js + src/analysis.js; run `python3 build.py` to produce index.html and EpiduralRCT_Offline.html.
