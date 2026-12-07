@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#8c1d40">
+<title>Epidural RCT Proforma</title>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOmMzZjdmZWFiLWRkMTMtNGRjMi1iNmJmLTViZmE4MDM3MjkxYQAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNoUanmDst0DHBdW8LT8pi8/gAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6ZjQ4NjU4ZDAtZDI4NC00ZDNhLThmODMtYmU1ZWVmMmI3ZmEybHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaIfMPVlSEwVoiXevKa14FlUAAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIIAw0nH088ZhYkX0cO0kr3J8IBOoHEKnQKwl7F0eTrsNpGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2iA9k8YplsPl+x8ixvCR/cPAAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFggE+FHXIBjXCWGZANTqVnClh5+P43KCyk9EY1w6JwJyFBkbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTpjM2Y3ZmVhYi1kZDEzLTRkYzItYjZiZi01YmZhODAzNzI5MWEvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDo3YWI3MDY2NC1mZjg3LTQwY2MtYjk0Ni1hOGYyNGY0YzY3MTZyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgggDDScfTzxmFiRfRw7SSvcnwgE6gcQqdArCXsXR5Ouw2iY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIAggadLS21JFpFQndB9BSZ1dHkTOxQrJ82OCdTlBpZW9omN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYIAesrkD6BmMJLZWQpBLZxstA6+AkLHoBPUCaSOyFf458dGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOmMzZjdmZWFiLWRkMTMtNGRjMi1iNmJmLTViZmE4MDM3MjkxYQAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNoUanmDst0DHBdW8LT8pi8/gAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6ZjQ4NjU4ZDAtZDI4NC00ZDNhLThmODMtYmU1ZWVmMmI3ZmEybHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaIfMPVlSEwVoiXevKa14FlUAAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIIAw0nH088ZhYkX0cO0kr3J8IBOoHEKnQKwl7F0eTrsNpGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2iA9k8YplsPl+x8ixvCR/cPAAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFggE+FHXIBjXCWGZANTqVnClh5+P43KCyk9EY1w6JwJyFBkbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTpjM2Y3ZmVhYi1kZDEzLTRkYzItYjZiZi01YmZhODAzNzI5MWEvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDo3YWI3MDY2NC1mZjg3LTQwY2MtYjk0Ni1hOGYyNGY0YzY3MTZyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgggDDScfTzxmFiRfRw7SSvcnwgE6gcQqdArCXsXR5Ouw2iY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIAggadLS21JFpFQndB9BSZ1dHkTOxQrJ82OCdTlBpZW9omN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYIAesrkD6BmMJLZWQpBLZxstA6+AkLHoBPUCaSOyFf458dGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+/* VOICE: clinical, calm, exact; a research instrument, not a website.
+   IDEA: the paper case-report form, one numbered section at a time.
+   PICTURE: the form itself; time-point grids laid out like the proforma tables.
+   COLOUR and TYPE: white paper, ink, one obstetric maroon; system sans for offline use.
+   LAYOUT: maroon band, section chips, one calm column; grids scroll sideways only when needed. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f5,#121014);--paper:light-dark(#fff,#1c191f);--ink:light-dark(#1b1a20,#ece8ee);--mute:light-dark(#615c66,#a9a2ad);--line:light-dark(#dcd6da,#36313a);--acc:light-dark(#8c1d40,#e58aa9);--accbg:light-dark(#f7e8ee,#3a1a27);--warn:light-dark(#b54708,#f5a35c);--ok:light-dark(#1f6f4a,#7fd1a6);--calc:light-dark(#f1eef3,#26222a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+header.top{background:#8c1d40;color:#fff;padding:12px max(4vw,14px) 10px}
+.stick{position:sticky;top:0;z-index:20}
+.top .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:1100px;margin:auto}
+.top h1{font-size:18px;line-height:1.2;margin:0;flex:1 1 140px;font-weight:650}
+.top h1 small{display:block;font-weight:400;opacity:.85;font-size:12.5px}
+.tb{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:8px;min-height:40px;padding:6px 12px;cursor:pointer}
+.tb:hover{background:rgba(255,255,255,.24)}
+.save{font-size:12.5px;opacity:.9;white-space:nowrap}
+nav.chips{display:flex;gap:6px;overflow-x:auto;padding:10px max(4vw,14px);background:var(--paper);border-bottom:1px solid var(--line);scrollbar-width:thin}
+nav.chips button{flex:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:14px;white-space:nowrap}
+nav.chips button.on{background:var(--acc);border-color:var(--acc);color:var(--paper)}
+nav.chips button .pc{font-size:11.5px;opacity:.75;margin-left:4px}
+main{max-width:1100px;margin:auto;padding:18px max(4vw,14px) 120px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:clamp(14px,3vw,26px);margin-bottom:16px}
+h2{font-size:clamp(22px,3.4vw,30px);line-height:1.1;margin:0 0 4px;text-wrap:balance}
+h3{font-size:16px;margin:18px 0 8px;color:var(--acc)}
+.sub{color:var(--mute);margin:0 0 16px;font-size:14.5px}
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px 18px}
+.f{display:flex;flex-direction:column;gap:4px}
+.f.wide{grid-column:1/-1}
+.f>label,.lab{font-size:14px;font-weight:600}
+.f .u{font-weight:400;color:var(--mute)}
+.hand{display:inline-block;font-size:11px;font-weight:600;color:var(--acc);background:var(--accbg);border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:1px}
+input[type=text],input[type=number],input[type=date],input[type=time],input[type=email],input[type=tel],select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font-size:16px}
+textarea{min-height:72px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+input.bad{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 8%,var(--paper))}
+.msg{font-size:12.5px;color:var(--warn);min-height:0}
+.calc{min-height:44px;padding:9px 10px;border-radius:8px;background:var(--calc);border:1px dashed var(--line);font-weight:650;font-variant-numeric:tabular-nums}
+.calc .u{font-weight:400}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{border:1px solid var(--line);background:var(--paper);border-radius:8px;min-height:44px;padding:6px 12px;cursor:pointer;text-align:left;font-size:15px}
+.opts button.on{background:var(--acc);border-color:var(--acc);color:var(--paper);font-weight:600}
+.opts.sm button{min-width:44px;text-align:center;padding:6px 8px}
+.scroll{overflow-x:auto}
+table.g{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+table.g th,table.g td{border:1px solid var(--line);padding:3px;text-align:center}
+table.g th{font-size:13px;background:var(--calc);font-weight:650;white-space:nowrap}
+table.g td.t{font-weight:650;white-space:nowrap;background:var(--calc);font-size:14px}
+table.g input{min-height:40px;padding:6px 2px;text-align:center;min-width:40px}
+input[type=number]{-moz-appearance:textfield}input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+table.g select{min-height:40px;padding:4px;min-width:56px;text-align:center}
+table.g td.mapc{font-weight:700;color:var(--acc);min-width:56px}
+table.g input[type=text]{text-align:left}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.tile{border:1px solid var(--line);border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:3px}
+.tile span{font-size:12.5px;color:var(--mute);font-weight:600}
+.brom{display:grid;gap:8px}
+.brom .r{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.legend{font-size:13px;color:var(--mute);margin:10px 0 0;padding-left:18px}
+.legend li{margin:2px 0}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+.btn{border:1px solid var(--acc);background:var(--paper);color:var(--acc);border-radius:8px;min-height:44px;padding:8px 16px;cursor:pointer;font-weight:600}
+.btn.p{background:var(--acc);color:var(--paper)}
+.btn.d{border-color:var(--warn);color:var(--warn)}
+.btn:disabled{opacity:.4;cursor:default}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.bar input{flex:1 1 200px;width:auto}
+table.list{width:100%;border-collapse:collapse}
+table.list th,table.list td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.list th{font-size:13px;color:var(--mute);font-weight:600}
+table.list tr.rw{cursor:pointer}table.list tr.rw:hover{background:var(--calc)}
+.meter{height:6px;background:var(--calc);border-radius:3px;overflow:hidden;width:90px}.meter i{display:block;height:100%;background:var(--acc)}
+.empty{text-align:center;color:var(--mute);padding:30px 10px}
+.note{font-size:13.5px;color:var(--mute)}
+.banner{border-radius:10px;padding:10px 14px;margin-bottom:14px;background:var(--accbg);font-size:14px}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.dlg.on{display:flex}.dlg .card{max-width:440px;width:100%;margin:0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:8px;z-index:60;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1}
+.hide{display:none!important}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+code{overflow-wrap:anywhere;font-size:13px}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:600px){.top h1 small{display:none}.top h1{font-size:16px}.tb{padding:4px 10px;min-height:38px}.save{font-size:11.5px}.list .hm{display:none}table.g th{font-size:12px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+<div class="stick"><header class="top"><div class="row">
+  <h1>Epidural RCT Proforma <small>Bupivacaine + Fentanyl vs Bupivacaine + Tramadol vs Bupivacaine only, labour analgesia</small></h1>
+  <span class="save" id="saveState"></span>
+  <button class="tb" id="bHome">Records</button>
+  <button class="tb" id="bExport">Export</button>
+</div></header>
+<nav class="chips hide" id="chips"></nav></div>
+<main id="main"><div class="empty">Loading…</div></main>
+<div class="dlg" id="dlg"><div class="card"><h3 id="dlgT" style="margin-top:0"></h3><p id="dlgB"></p><div class="pager"><button class="btn" id="dlgNo">Cancel</button><button class="btn p" id="dlgYes">OK</button></div></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="fileIn" accept=".json,application/json" class="hide">
+<script>
+{
+/* ================= STUDY DEFINITION ================= */
+const YN=[[0,'No'],[1,'Yes']];
+const HT=[0,5,10,15,20,25,30,45,60,75,90,105,120,135,150,165,180,195,210,225];
+const NT=[0,15,30,45,60,75,90,105,120,150,180,210,240,270,300,330,360,390,420,450];
+const BT=[0,5,10,15,20,25,30,60];
+const BROM=[[1,'I  Complete motor block: unable to move feet or knees'],[2,'II  Almost complete block: able to move feet only'],[3,'III  Partial block: just able to move knees'],[4,'IV  Detectable weakness of hip flexion'],[5,'V  No detectable weakness of hip flexion while supine'],[6,'VI  Able to perform partial knee bend']];
+const LEVELS=[...Array(12)].map((_,i)=>[i+1,'T'+(i+1)]).concat([[13,'L1'],[14,'L2']]);
+const F=(k,l,t,x)=>Object.assign({k,l,t},x||{});
+const num=(k,l,u,min,max,d,x)=>F(k,l,'num',Object.assign({u,min,max,d:d||0},x));
+const S=[
+ {id:'enrol',title:'Personal information',sub:'Items 1–15 of the proforma, plus parity and gestational age (handwritten additions).',items:[
+  F('date_enrol','Date of data collection','date'),
+  F('serial_no','Serial number','text',{req:1}),
+  F('group','Study group','cat',{o:[[1,'Bupivacaine + Fentanyl'],[2,'Bupivacaine + Tramadol'],[3,'Bupivacaine only']],wide:1}),
+  F('ward','Ward','text'),
+  F('address','Address','long',{wide:1}),
+  F('tribe','Tribe','cat',{o:[[1,'Igbo'],[2,'Yoruba'],[3,'Hausa'],[4,'Other']]}),
+  F('tribe_other','Tribe, if other','text',{show:v=>v.tribe==4}),
+  num('age','Age','years',15,55,0),
+  num('weight','Weight','kg',35,200,1),
+  num('height','Height','m',1.2,2.1,2),
+  F('bmi','BMI','calc',{u:'kg/m²',d:1,calc:v=>{const w=+v.weight,h=+v.height;return w&&h?w/(h*h):null}}),
+  num('parity','Parity','',0,15,0,{hand:1}),
+  num('ga_weeks','Gestational age','weeks',20,45,1,{hand:1}),
+  F('asa','ASA physical status','cat',{o:[[1,'I'],[2,'II'],[3,'III'],[4,'IV'],[5,'V']],ord:1,sm:1}),
+  F('religion','Religion','cat',{o:[[1,'Christianity'],[2,'Islam'],[3,'African traditional'],[4,'Others']]}),
+  F('religion_other','Religion, if others (specify)','text',{show:v=>v.religion==4}),
+  F('marital','Marital status','cat',{o:[[1,'Single'],[2,'Married']]}),
+  F('diagnosis','Diagnosis','long',{wide:1}),
+  F('phone','Mobile phone number','tel'),
+  F('email','Email address','email')]},
+ {id:'preop',title:'Pre-anaesthesia vital signs',sub:'Items 16–21.',items:[
+  {h:'16. Vital signs'},
+  num('pre_sbp','Systolic BP','mmHg',60,250),num('pre_dbp','Diastolic BP','mmHg',30,150),
+  F('pre_map','MAP (auto)','calc',{u:'mmHg',d:0,calc:v=>mapOf(v.pre_sbp,v.pre_dbp)}),
+  num('pre_hr','Heart rate','bpm',30,200),num('pre_rr','Respiratory rate','/min',6,60),num('pre_spo2','SpO₂','%',70,100),
+  {h:'17. PCV / Hb'},
+  num('pcv','PCV','%',10,60,1),num('hb','Haemoglobin','g/dL',3,20,1),
+  {h:'18. Serum electrolytes, urea and creatinine'},
+  num('na','Na⁺','mmol/L',100,180,1),num('k','K⁺','mmol/L',1.5,9,1),num('cl','Cl⁻','mmol/L',70,140,1),num('hco3','HCO₃⁻','mmol/L',5,45,1),
+  num('urea','Urea','mmol/L',0.5,60,1),num('creat','Creatinine','µmol/L',10,1500,0),
+  {h:'19. Premedications'},
+  ...[1,2,3].flatMap(i=>[F(`premed${i}_drug`,`Drug ${i}`,'text'),F(`premed${i}_dose`,`Dose ${i}`,'text'),F(`premed${i}_time`,`Time ${i}`,'time')]),
+  {h:'20–21. Preload and epidural'},
+  F('preload_fluid','Type of fluid for preloading','cat',{o:[[1,'Normal saline 0.9%'],[2,"Ringer's lactate / Hartmann's"],[3,'Other']]}),
+  F('preload_fluid_other','Preload fluid, if other','text',{show:v=>v.preload_fluid==3}),
+  num('preload_vol','Preload volume','ml',0,3000),
+  F('ivs','Intervertebral space for lumbar epidural','cat',{o:[[1,'L1–L2'],[2,'L2–L3'],[3,'L3–L4'],[4,'L4–L5'],[5,'L5–S1']],wide:1})]},
+ {id:'onset',title:'Onset of analgesia: sensory block',sub:'T0 is the time the epidural was activated.',items:[
+  F('t0_time','Clock time of epidural activation (T0)','time'),
+  num('cerv_dil_t0','Cervical dilatation at T0','cm',0,10,1,{hand:1}),
+  num('t10_sec','Time to achieve T10 sensory block','sec',0,7200),
+  F('max_level30','Maximum level of sensory block at 30 min','cat',{o:LEVELS,sel:1,ord:1}),
+  num('tmax_sec','Time to achieve maximum sensory level','sec',0,7200)]},
+ {id:'brom',title:'Modified Bromage score (Breen et al.)',sub:'Tap the grade at each time point.',grid:'brom'},
+ {id:'haemo',title:'Haemodynamic variables',sub:'MAP is calculated automatically as (SBP + 2 × DBP) / 3. MAP and RR are the handwritten additions.',grid:'haemo'},
+ {id:'nrs',title:'Numerical rating scale (pain)',sub:'0 = no pain, 10 = worst pain imaginable.',grid:'nrs'},
+ {id:'topup',title:'Top-up analgesia',sub:'One row per top-up given.',grid:'topup'},
+ {id:'se',title:'Side effects',sub:'Sections vi–ix and item 21.',items:[
+  {h:'vi. Side effects'},
+  ...[['se_pruritus','Pruritus'],['se_resp_dep','Respiratory depression'],['se_hypotension','Hypotension'],['se_bradycardia','Bradycardia'],['se_nausea','Nausea'],['se_vomiting','Vomiting'],['se_voiding','Difficulty voiding'],['se_headache','Headache'],['se_sedation','Sedation'],['se_shivering','Shivering'],['se_backache','Backache']].map(([k,l])=>F(k,l,'cat',{o:YN,sm:1})),
+  F('se_count','Number of side effects (auto)','calc',{d:0,calc:v=>{const k=SE_KEYS.filter(x=>v[x]!==undefined&&v[x]!=='');return k.length?k.filter(x=>v[x]==1).length:null}}),
+  {h:'vii–ix. Scores'},
+  F('ramsay','Ramsay sedation score','cat',{o:[[1,'1 Awake; agitated or restless or both'],[2,'2 Awake; cooperative, oriented and tranquil'],[3,'3 Asleep but responds to command only'],[4,'4 Asleep; brisk response to glabellar tap or loud auditory stimulus'],[5,'5 Asleep; sluggish response to glabellar tap or loud auditory stimulus'],[6,'6 Asleep; no response to glabellar tap or loud auditory stimulus']],ord:1,wide:1}),
+  F('pruritus_score','Pruritus score','cat',{o:[[0,'0 No pruritus'],[1,'1 Mild'],[2,'2 Severe']],ord:1,wide:1}),
+  F('ponv_score','Nausea and vomiting score','cat',{o:[[0,'0 No nausea or vomiting'],[1,'1 Nausea but no vomiting'],[2,'2 Both nausea and vomiting'],[3,'3 More than one episode of vomiting']],ord:1,wide:1}),
+  F('se_mgmt','21. Management of side effects','long',{wide:1})]},
+ {id:'neo',title:'Newborn outcome',sub:'APGAR total is added up automatically from the five components.',grid:'apgar',items:[
+  num('cord_ph','22. Umbilical cord blood pH','',6.5,7.7,2)]},
+ {id:'sat',title:'Patient satisfaction with pain relief',sub:'Item 23.',items:[
+  F('satisfaction','Satisfaction','cat',{o:[[7,'Very satisfied'],[6,'Satisfied'],[5,'Somewhat satisfied'],[4,'Not sure'],[3,'Somewhat dissatisfied'],[2,'Dissatisfied'],[1,'Strongly dissatisfied']],ord:1,wide:1}),
+  F('remarks','Investigator remarks (optional)','long',{wide:1})]}
+];
+const SE_KEYS=['se_pruritus','se_resp_dep','se_hypotension','se_bradycardia','se_nausea','se_vomiting','se_voiding','se_headache','se_sedation','se_shivering','se_backache'];
+const HROWS=[['hr','HR','Heart rate','bpm',30,200],['sbp','SBP','Systolic BP','mmHg',50,250],['dbp','DBP','Diastolic BP','mmHg',20,150],['map','MAP','Mean arterial pressure (auto)','mmHg'],['spo2','SpO₂','SpO2','%',70,100],['rr','RR','Respiratory rate','/min',4,60]];
+const APG=[['app','Appearance'],['pul','Pulse'],['gri','Grimace'],['act','Activity'],['res','Respiration']];
+const APT=[1,5,10];
+const NTOP=10;
+function mapOf(s,d){s=parseFloat(s);d=parseFloat(d);return isFinite(s)&&isFinite(d)&&s>0&&d>0?(s+2*d)/3:null}
+/* grid field definitions (flat) */
+const GRID={
+ brom:BT.map(t=>F('brom_'+t,`Bromage grade at ${t} min`,'cat',{o:BROM,ord:1,tm:t})),
+ haemo:HT.flatMap(t=>HROWS.map(([p,ab,nm,u,mn,mx])=>p==='map'?F(`map_${t}`,`MAP at ${t} min (auto)`,'calc',{u,d:0,tm:t,p,calc:v=>mapOf(v['sbp_'+t],v['dbp_'+t])}):num(`${p}_${t}`,`${nm} at ${t} min`,u,mn,mx,0,{tm:t,p}))),
+ nrs:NT.map(t=>num('nrs_'+t,`NRS pain score at ${t} min`,'',0,10,0,{tm:t})),
+ topup:[...[...Array(NTOP)].flatMap((_,i)=>[F(`topup${i+1}_drug`,`Top-up ${i+1}: analgesia given`,'text',{r:i}),F(`topup${i+1}_dose`,`Top-up ${i+1}: dose given`,'text',{r:i}),F(`topup${i+1}_time`,`Top-up ${i+1}: time given`,'time',{r:i})]),
+   F('topup_n','Number of top-ups given (auto)','calc',{d:0,calc:v=>{let n=0;for(let i=1;i<=NTOP;i++)if((v[`topup${i}_drug`]||'').trim()||(v[`topup${i}_dose`]||'').trim()||v[`topup${i}_time`])n++;return n}})],
+ apgar:APT.flatMap(m=>[...APG.map(([c,n])=>F(`apgar${m}_${c}`,`APGAR ${n} at ${m} min`,'cat',{o:[[0,'0'],[1,'1'],[2,'2']],ord:1,m,c})),
+   F(`apgar${m}_total`,`APGAR total score at ${m} min`,'calc',{d:0,m,c:'total',calc:v=>{const a=APG.map(([c])=>v[`apgar${m}_${c}`]);return a.every(x=>x!==undefined&&x!=='')?a.reduce((s,x)=>s+ +x,0):null}})])
+};
+/* ordered variable list for export */
+const VARS=[F('record_id','Internal record ID','text')];
+for(const s of S){const fs=[...(s.grid?GRID[s.grid]:[]),...(s.items||[]).filter(x=>x.k)];
+ if(s.grid==='haemo')fs.sort((a,b)=>HROWS.findIndex(r=>r[0]===a.p)-HROWS.findIndex(r=>r[0]===b.p)||a.tm-b.tm);
+ s.fields=fs;VARS.push(...fs)}
+VARS.push(F('date_created','Date record created','date'),F('date_modified','Date record last modified','date'));
+const BYK=Object.fromEntries(VARS.map(f=>[f.k,f]));
+const CALCS=VARS.filter(f=>f.t==='calc');
+
+/* ================= STORAGE ================= */
+const DBN='epidural_rct',ST='records',KV='kv';let idb=null,mode='idb';
+function openDB(){return new Promise((res,rej)=>{try{const r=indexedDB.open(DBN,1);r.onupgradeneeded=()=>{r.result.createObjectStore(ST,{keyPath:'id'});r.result.createObjectStore(KV)};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
+function tx(store,m,fn){return new Promise((res,rej)=>{const t=idb.transaction(store,m),s=t.objectStore(store),r=fn(s);t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)})}
+const store={
+ async all(){if(mode==='idb')return tx(ST,'readonly',s=>s.getAll());if(mode==='ls')return JSON.parse(localStorage.getItem(DBN)||'[]');return mem},
+ async put(r){if(mode==='idb')return tx(ST,'readwrite',s=>s.put(r));const a=await store.all(),i=a.findIndex(x=>x.id===r.id);i<0?a.push(r):a[i]=r;if(mode==='ls')localStorage.setItem(DBN,JSON.stringify(a));else mem=a},
+ async del(id){if(mode==='idb')return tx(ST,'readwrite',s=>s.delete(id));const a=(await store.all()).filter(x=>x.id!==id);if(mode==='ls')localStorage.setItem(DBN,JSON.stringify(a));else mem=a},
+ async getKV(k){if(mode!=='idb')return null;return tx(KV,'readonly',s=>s.get(k))},
+ async setKV(k,v){if(mode!=='idb')return;return tx(KV,'readwrite',s=>s.put(v,k))}
+};let mem=[];
+
+/* ================= STATE ================= */
+let recs=[],cur=null,sec=0,view='list',dirty=false,saveT=null,dirH=null,dirOK=false,dl=null;
+const $=s=>document.querySelector(s),main=$('#main');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const stamp=()=>{const d=new Date();return `${today()}_${pad(d.getHours())}${pad(d.getMinutes())}`};
+const fmt=(x,d)=>x==null||x===''||!isFinite(x)?'':(+x).toFixed(d);
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+function ask(title,body,yes){return new Promise(r=>{$('#dlgT').textContent=title;$('#dlgB').textContent=body;$('#dlgYes').textContent=yes||'OK';$('#dlg').classList.add('on');const done=v=>{$('#dlg').classList.remove('on');$('#dlgYes').onclick=$('#dlgNo').onclick=null;r(v)};$('#dlgYes').onclick=()=>done(true);$('#dlgNo').onclick=()=>done(false)})}
+function calcAll(v){for(const f of CALCS){const x=f.calc(v);v[f.k]=x==null||!isFinite(x)?'':+(+x).toFixed(f.d??2)}}
+function filled(f,v){return v[f.k]!==undefined&&v[f.k]!==''&&v[f.k]!==null}
+function compl(r,fields){const fs=(fields||VARS).filter(f=>f.t!=='calc'&&!f.show&&!['record_id','date_created','date_modified','remarks'].includes(f.k)&&!/^topup\d/.test(f.k));return fs.length?Math.round(100*fs.filter(f=>filled(f,r.v)).length/fs.length):100}
+
+/* ================= RENDER: LIST ================= */
+function renderList(){view='list';$('#chips').classList.add('hide');
+ const q=(main.dataset.q||'').toLowerCase();
+ const rows=recs.filter(r=>!q||[r.v.serial_no,r.v.ward,r.v.diagnosis].join(' ').toLowerCase().includes(q)).sort((a,b)=>String(a.v.serial_no||'').localeCompare(String(b.v.serial_no||''),undefined,{numeric:true}));
+ const g=k=>recs.filter(r=>r.v.group==k).length;
+ main.innerHTML=`${mode!=='idb'?`<div class="banner">This browser is not allowing permanent storage here (${mode==='ls'?'using basic storage':'data held in memory only'}). Export a JSON backup after every session.</div>`:''}
+ <div class="card"><h2>Study records</h2><p class="sub">${recs.length} patient${recs.length===1?'':'s'} entered · Bupivacaine + Fentanyl: ${g(1)} · Bupivacaine + Tramadol: ${g(2)} · Bupivacaine only: ${g(3)}${dirH?` · Saving to folder <b>${esc(dirH.name)}</b>${dirOK?'':' (tap Export to reconnect)'}`:''}</p>
+ <div class="bar"><button class="btn p" id="bNew">+ New patient</button><input type="text" id="q" placeholder="Search serial no, ward, diagnosis" value="${esc(main.dataset.q||'')}"></div>
+ ${rows.length?`<table class="list"><thead><tr><th>Serial no</th><th>Group</th><th class="hm">Date</th><th>Complete</th><th class="hm">Last saved</th></tr></thead><tbody>${rows.map(r=>`<tr class="rw" data-id="${esc(r.id)}"><td><b>${esc(r.v.serial_no||'(no serial)')}</b></td><td>${r.v.group==1?'Bup + Fentanyl':r.v.group==2?'Bup + Tramadol':r.v.group==3?'Bup only':'<span class="note">not set</span>'}</td><td class="hm">${esc(r.v.date_enrol||'')}</td><td><div class="meter"><i style="width:${compl(r)}%"></i></div><span class="note">${compl(r)}%</span></td><td class="hm note">${esc(new Date(r.updated).toLocaleString())}</td></tr>`).join('')}</tbody></table>`:`<div class="empty">${recs.length?'No record matches the search.':'No patients yet. Tap “New patient” to start the first proforma.'}</div>`}
+ </div>`;
+ $('#bNew').onclick=newRec;
+ $('#q').oninput=e=>{main.dataset.q=e.target.value;const p=e.target.selectionStart;renderList();const n=$('#q');n.focus();n.setSelectionRange(p,p)};
+ main.querySelectorAll('tr.rw').forEach(tr=>tr.onclick=()=>openRec(tr.dataset.id));
+}
+async function newRec(){const r={id:uid(),created:Date.now(),updated:Date.now(),v:{date_enrol:today()}};calcAll(r.v);recs.push(r);await store.put(r);openRec(r.id)}
+function openRec(id){cur=recs.find(r=>r.id===id);sec=0;view='form';renderForm()}
+
+/* ================= RENDER: FORM ================= */
+function fieldHTML(f,v){
+ const lab=`<label for="i_${f.k}">${esc(f.l)}${f.u?` <span class="u">(${esc(f.u)})</span>`:''}${f.hand?'<span class="hand">added</span>':''}${f.req?' *':''}</label>`;
+ const val=v[f.k]??'';let inp;
+ if(f.t==='calc')inp=`<div class="calc" id="c_${f.k}">${val===''?'<span class="u">—</span>':esc(fmt(val,f.d))}${f.u&&val!==''?` <span class="u">${esc(f.u)}</span>`:''}</div>`;
+ else if(f.t==='cat'&&f.sel)inp=`<select id="i_${f.k}" data-k="${f.k}"><option value=""></option>${f.o.map(([c,l])=>`<option value="${c}"${String(val)===String(c)?' selected':''}>${esc(l)}</option>`).join('')}</select>`;
+ else if(f.t==='cat')inp=`<div class="opts${f.sm?' sm':''}" role="group" aria-label="${esc(f.l)}">${f.o.map(([c,l])=>`<button type="button" data-k="${f.k}" data-c="${c}" class="${String(val)===String(c)?'on':''}" aria-pressed="${String(val)===String(c)}">${esc(l)}</button>`).join('')}</div>`;
+ else if(f.t==='long')inp=`<textarea id="i_${f.k}" data-k="${f.k}">${esc(val)}</textarea>`;
+ else{const ty={num:'number',date:'date',time:'time',tel:'tel',email:'email'}[f.t]||'text';inp=`<input id="i_${f.k}" data-k="${f.k}" type="${ty}"${f.t==='num'?` inputmode="decimal" step="any"`:''} value="${esc(val)}">`}
+ return `<div class="f${f.wide?' wide':''}${f.show&&!f.show(v)?' hide':''}" id="w_${f.k}">${f.t==='cat'&&!f.sel?`<span class="lab">${lab.replace(/^<label[^>]*>|<\/label>$/g,'')}</span>`:lab}${inp}<div class="msg" id="m_${f.k}"></div></div>`}
+function itemsHTML(items,v){let h='',open=false;for(const it of items){if(it.h){if(open)h+='</div>';h+=`<h3>${esc(it.h)}</h3><div class="fg">`;open=true}else{if(!open){h+='<div class="fg">';open=true}h+=fieldHTML(it,v)}}return h+(open?'</div>':'')}
+const cell=(k,v,ty)=>`<input data-k="${k}" id="i_${k}" type="${ty||'number'}" ${ty?'':'inputmode="decimal" step="any"'} value="${esc(v[k]??'')}" aria-label="${esc(BYK[k].l)}">`;
+function gridHTML(g,v){
+ if(g==='haemo')return `<div class="scroll"><table class="g"><thead><tr><th>Min</th>${HROWS.map(r=>`<th>${r[1]}<br><span class="u" style="font-weight:400">${r[3]}</span></th>`).join('')}</tr></thead><tbody>${HT.map(t=>`<tr><td class="t">${t}</td>${HROWS.map(([p])=>p==='map'?`<td class="mapc" id="c_map_${t}">${esc(fmt(v['map_'+t],0))}</td>`:`<td>${cell(p+'_'+t,v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+ if(g==='nrs')return `<div class="tiles">${NT.map(t=>`<label class="tile"><span>${t} min</span>${cell('nrs_'+t,v)}</label>`).join('')}</div>`;
+ if(g==='brom')return `<div class="brom">${BT.map(t=>{const k='brom_'+t;return `<div class="r"><b>${t} min</b><div class="opts sm" role="group" aria-label="Bromage at ${t} min">${BROM.map(([c,l])=>`<button type="button" data-k="${k}" data-c="${c}" title="${esc(l)}" class="${String(v[k])===String(c)?'on':''}">${l.split(' ')[0]}</button>`).join('')}</div></div>`}).join('')}</div><ul class="legend">${BROM.map(([,l])=>`<li>${esc(l)}</li>`).join('')}</ul>`;
+ if(g==='topup')return `<table class="g stack"><thead><tr><th>#</th><th>Analgesia given</th><th>Dose given</th><th>Time given</th></tr></thead><tbody>${[...Array(NTOP)].map((_,i)=>`<tr><td class="t">${i+1}</td><td>${cell(`topup${i+1}_drug`,v,'text')}</td><td>${cell(`topup${i+1}_dose`,v,'text')}</td><td>${cell(`topup${i+1}_time`,v,'time')}</td></tr>`).join('')}</tbody></table><div class="fg" style="margin-top:14px">${fieldHTML(BYK.topup_n,v)}</div>`;
+ if(g==='apgar')return `<h3>x. APGAR score of newborn</h3><div class="scroll"><table class="g"><thead><tr><th>APGAR</th>${APT.map(m=>`<th>${m} minute${m>1?'s':''}</th>`).join('')}</tr></thead><tbody>${APG.map(([c,n])=>`<tr><td class="t">${n}</td>${APT.map(m=>{const k=`apgar${m}_${c}`;return `<td><select data-k="${k}" id="i_${k}" aria-label="${esc(n)} at ${m} min"><option value=""></option>${[0,1,2].map(x=>`<option value="${x}"${String(v[k])===String(x)?' selected':''}>${x}</option>`).join('')}</select></td>`}).join('')}</tr>`).join('')}<tr><td class="t">Total score</td>${APT.map(m=>`<td class="mapc" id="c_apgar${m}_total">${esc(v[`apgar${m}_total`]??'')}</td>`).join('')}</tr></tbody></table></div>`;
+ return ''}
+function chipsHTML(){return S.map((s,i)=>`<button data-s="${i}" class="${i===sec?'on':''}">${i+1}. ${esc(s.title.split(':')[0].replace('Pre-anaesthesia vital signs','Pre-anaesthesia').replace('Modified Bromage score (Breen et al.)','Bromage').replace('Numerical rating scale (pain)','NRS').replace('Patient satisfaction with pain relief','Satisfaction'))}<span class="pc">${compl(cur,s.fields)}%</span></button>`).join('')}
+function renderForm(){
+ const s=S[sec],v=cur.v,ch=$('#chips');ch.classList.remove('hide');ch.innerHTML=chipsHTML();
+ ch.querySelectorAll('button').forEach(b=>b.onclick=()=>{sec=+b.dataset.s;renderForm();window.scrollTo(0,0)});
+ const on=ch.querySelector('.on');on&&on.scrollIntoView({inline:'center',block:'nearest'});
+ main.innerHTML=`<div class="card"><p class="note" style="margin:0 0 6px">Patient <b id="pSer">${esc(v.serial_no||'(no serial yet)')}</b> · section ${sec+1} of ${S.length}</p><h2>${esc(s.title)}</h2><p class="sub">${esc(s.sub||'')}</p>
+ ${s.grid?gridHTML(s.grid,v):''}${s.items?itemsHTML(s.items,v):''}</div>
+ <div class="pager"><button class="btn" id="bPrev"${sec?'':' disabled'}>← Previous</button>${sec===S.length-1?`<button class="btn d" id="bDel">Delete record</button>`:''}<button class="btn p" id="bNext">${sec<S.length-1?'Next →':'Finish'}</button></div>`;
+ main.querySelectorAll('[data-k]').forEach(el=>{
+  if(el.tagName==='BUTTON')el.onclick=()=>{const k=el.dataset.k,c=+el.dataset.c;set(k,String(v[k])===String(c)?'':c);el.parentNode.querySelectorAll('button').forEach(b=>{const o=String(v[k])===b.dataset.c;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)})};
+  else el.oninput=el.onchange=()=>{const f=BYK[el.dataset.k];let x=el.value;if(f.t==='cat'&&x!=='')x=+x;set(f.k,x);check(f,el)};
+  if(el.tagName==='INPUT'&&el.type==='number')check(BYK[el.dataset.k],el);
+ });
+ $('#bPrev').onclick=()=>{sec--;renderForm();window.scrollTo(0,0)};
+ $('#bNext').onclick=async()=>{if(sec<S.length-1){sec++;renderForm();window.scrollTo(0,0)}else{await flush();renderList();toast('Record saved')}};
+ const d=$('#bDel');d&&(d.onclick=async()=>{if(await ask('Delete this record?',`Patient ${v.serial_no||'(no serial)'} will be removed from this device. Exported files are not affected.`,'Delete')){await store.del(cur.id);recs=recs.filter(r=>r!==cur);cur=null;renderList();toast('Record deleted')}});
+}
+function check(f,el){if(!f||f.t!=='num')return;const x=el.value,m=$('#m_'+f.k);let w='';if(x!==''){const n=+x;if(!isFinite(n))w='Not a number';else if(f.min!=null&&(n<f.min||n>f.max))w=`Outside usual range ${f.min}–${f.max}. Please re-check.`}el.classList.toggle('bad',!!w);el.title=w;if(m)m.textContent=w}
+function set(k,x){const v=cur.v;v[k]=x;calcAll(v);
+ for(const f of CALCS){const e=$('#c_'+f.k);if(e){const val=v[f.k];e.innerHTML=e.tagName==='TD'?esc(fmt(val,f.d)):(val===''?'<span class="u">—</span>':esc(fmt(val,f.d))+(f.u?` <span class="u">${esc(f.u)}</span>`:''))}}
+ for(const f of S[sec].fields)if(f.show){const w=$('#w_'+f.k);w&&w.classList.toggle('hide',!f.show(v))}
+ if(k==='serial_no'){const d=recs.find(r=>r!==cur&&String(r.v.serial_no||'').trim()===String(x).trim()&&x!=='');$('#pSer').textContent=x||'(no serial yet)';$('#m_serial_no').textContent=d?'Another record already uses this serial number.':''}
+ dirty=true;$('#saveState').textContent='Saving…';clearTimeout(saveT);saveT=setTimeout(flush,500);
+ const c=$('#chips .on .pc');c&&(c.textContent=compl(cur,S[sec].fields)+'%')}
+async function flush(){clearTimeout(saveT);if(!dirty||!cur)return;dirty=false;cur.updated=Date.now();
+ try{await store.put(JSON.parse(JSON.stringify(cur)));$('#saveState').textContent='Saved '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});folderBackup(cur)}catch(e){$('#saveState').textContent='Not saved!';toast('Could not save: '+e.message)}}
+async function folderBackup(r){if(!dirH||!dirOK)return;try{const sub=await dirH.getDirectoryHandle('records',{create:true});const nm=('patient_'+String(r.v.serial_no||r.id).replace(/[^\w.-]+/g,'_')).slice(0,60)+'.json';await writeFile(sub,nm,JSON.stringify(r,null,1))}catch(e){dirOK=false}}
+
+/* ================= EXPORT BUILDERS ================= */
+const asc=s=>String(s).replace(/[–—]/g,'-').replace(/µ/g,'u').replace(/²/g,'2').replace(/₂/g,'2').replace(/[⁺]/g,'+').replace(/[⁻]/g,'-').replace(/₃/g,'3').replace(/’/g,"'").replace(/[^\x20-\x7e]/g,'');
+function vtype(f){return f.t==='date'?'date':f.t==='time'?'time':(f.t==='num'||f.t==='cat'||f.t==='calc')?'num':'str'}
+function measure(f){const t=vtype(f);if(t==='str')return 1;if(f.t==='cat')return f.ord?2:1;return 3}
+function rowsOf(list){return list.map(r=>{const v=Object.assign({},r.v);calcAll(v);v.record_id=r.id;v.date_created=dstr(r.created);v.date_modified=dstr(r.updated);return v})}
+function dstr(ms){const d=new Date(ms);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`}
+const clean=s=>String(s??'').replace(/[\r\n\t]+/g,' ').trim();
+function strWidths(rows){const w={},te=new TextEncoder();for(const f of VARS)if(vtype(f)==='str'){let m=8;for(const r of rows)m=Math.max(m,te.encode(clean(r[f.k])).length);w[f.k]=Math.min(255,m)}return w}
+function decs(f){return f.t==='cat'?0:(f.d??0)}
+function buildCSV(rows){const q=s=>'"'+clean(s).replace(/"/g,'""')+'"';
+ return VARS.map(f=>f.k).join(',')+'\r\n'+rows.map(r=>VARS.map(f=>{const x=r[f.k];if(x===undefined||x===null||x==='')return '';const t=vtype(f);if(t==='str')return q(x);if(t==='num')return isFinite(+x)?String(+x):'';return clean(x)}).join(',')).join('\r\n')+'\r\n'}
+function spsq(s){return "'"+asc(s).replace(/'/g,"''")+"'"}
+function buildSPS(rows,csvName,savName){const w=strWidths(rows);const L=[];
+ L.push('* Encoding: UTF-8.','* SPSS syntax for the Epidural labour analgesia RCT (Bupivacaine+Fentanyl vs Bupivacaine+Tramadol vs Bupivacaine only).',`* Generated ${new Date().toLocaleString()} for ${rows.length} cases.`,'* STEP 1: put this .sps file and the .csv in the same folder and set the folder path on the next line.','* STEP 2: Run > All.',
+ "CD 'C:\\EpiduralRCT'.",'',`GET DATA /TYPE=TXT /FILE='${csvName}' /ENCODING='UTF8' /DELCASE=LINE /DELIMITERS="," /QUALIFIER='"' /ARRANGEMENT=DELIMITED /FIRSTCASE=2 /VARIABLES=`);
+ for(const f of VARS){const t=vtype(f);L.push('  '+f.k+' '+(t==='str'?'A'+w[f.k]:t==='date'?'SDATE10':t==='time'?'TIME5':`F8.${decs(f)}`))}
+ L.push('.','EXECUTE.','','VARIABLE LABELS');
+ VARS.forEach((f,i)=>L.push(`  ${f.k} ${spsq(f.l+(f.u?' ('+f.u+')':''))}${i===VARS.length-1?'.':''}`));
+ L.push('','VALUE LABELS');const cats=VARS.filter(f=>f.o);
+ cats.forEach((f,i)=>{L.push(`  ${i?'/':''}${f.k}`);for(const[c,l]of f.o)L.push(`    ${c} ${spsq(l.replace(/\s+/g,' '))}`)});L.push('.','');
+ const lv={1:[],2:[],3:[]};VARS.forEach(f=>lv[measure(f)].push(f.k));
+ L.push('VARIABLE LEVEL');const lvn={1:'NOMINAL',2:'ORDINAL',3:'SCALE'},grp=[1,2,3].filter(m=>lv[m].length);
+ grp.forEach((m,i)=>{const ls=chunk(lv[m]);ls.forEach((x,j)=>L.push((j===0&&i>0?'  /':'   ')+x+(j===ls.length-1?' ('+lvn[m]+')'+(i===grp.length-1?'.':''):'')))});L.push('');
+ L.push(`SAVE OUTFILE='${savName}'.`,'EXECUTE.');
+ return L.map(l=>l.length>250?wrapLine(l):l).join('\r\n')+'\r\n'}
+function chunk(a){const out=[];let s='';for(const w of a){if(s&&(s+' '+w).length>200){out.push(s);s=w}else s=s?s+' '+w:w}if(s)out.push(s);return out}
+function wrapLine(l){const out=[];let s='';for(const w of l.split(' ')){if((s+' '+w).length>240){out.push(s);s='    '+w}else s=s?s+' '+w:w}out.push(s);return out.join('\r\n')}
+
+/* SPSS .sav writer (uncompressed, little-endian, UTF-8) */
+function buildSAV(rows){
+ const te=new TextEncoder(),w=strWidths(rows),B=[];let len=0;
+ const put=a=>{B.push(a);len+=a.byteLength};
+ const i32=(...xs)=>{const b=new DataView(new ArrayBuffer(4*xs.length));xs.forEach((x,i)=>b.setInt32(4*i,x,true));put(new Uint8Array(b.buffer))};
+ const f64=(...xs)=>{const b=new DataView(new ArrayBuffer(8*xs.length));xs.forEach((x,i)=>b.setFloat64(8*i,x,true));put(new Uint8Array(b.buffer))};
+ const str=(s,n)=>{const a=new Uint8Array(n).fill(32);a.set(te.encode(s).slice(0,n));put(a)};
+ const bytes=(s,n)=>{let a=te.encode(asc(s));if(a.length>n)a=a.slice(0,n);return a};
+ const SYSMIS=-Number.MAX_VALUE;
+ const segs=f=>vtype(f)==='str'?Math.ceil(w[f.k]/8):1;
+ const nseg=VARS.reduce((s,f)=>s+segs(f),0);
+ // short names
+ const used=new Set(),shortOf={};
+ for(const f of VARS){let b=f.k.toUpperCase().replace(/[^A-Z0-9_]/g,'').slice(0,8),s=b,n=1;while(used.has(s)){const t=String(n++);s=b.slice(0,8-t.length)+t}used.add(s);shortOf[f.k]=s}
+ const now=new Date(),MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ str('$FL2',4);str('@(#) SPSS DATA FILE - Epidural RCT PWA',60);i32(2,nseg,0,0,rows.length);f64(100);
+ str(`${pad(now.getDate())} ${MON[now.getMonth()]} ${pad(now.getFullYear()%100)}`,9);str(`${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`,8);
+ str('Bup+Fentanyl vs Bup+Tramadol vs Bup only epidural RCT',64);str('',3);
+ const idx={};let pos=1;
+ for(const f of VARS){const t=vtype(f);idx[f.k]=pos;pos+=segs(f);
+  const fmtc=t==='str'?(1<<16)|(w[f.k]<<8):t==='date'?(39<<16)|(10<<8):t==='time'?(21<<16)|(5<<8):(5<<16)|(8<<8)|decs(f);
+  const lab=bytes(f.l+(f.u?' ('+f.u+')':''),255);
+  i32(2,t==='str'?w[f.k]:0,1,0,fmtc,fmtc);str(shortOf[f.k],8);i32(lab.length);const pl=new Uint8Array(Math.ceil(lab.length/4)*4).fill(32);pl.set(lab);put(pl);
+  for(let k=1;k<segs(f);k++){i32(2,-1,0,0,0,0);str('',8)}}
+ for(const f of VARS.filter(f=>f.o)){i32(3,f.o.length);for(const[c,l]of f.o){f64(c);const lb=bytes(l.replace(/\s+/g,' '),120);const n=Math.ceil((lb.length+1)/8)*8;const a=new Uint8Array(n).fill(32);a[0]=lb.length;a.set(lb,1);put(a)}i32(4,1,idx[f.k])}
+ i32(7,3,4,8, 20,0,0,-1,1,1,2,65001);
+ i32(7,4,8,3);f64(SYSMIS,Number.MAX_VALUE,-1.7976931348623155e308);
+ i32(7,11,4,VARS.length*3);for(const f of VARS){const t=vtype(f);i32(measure(f),t==='str'?Math.min(w[f.k],30):Math.max(8,Math.min(f.k.length,12)),t==='str'?0:1)}
+ const ln=te.encode(VARS.map(f=>shortOf[f.k]+'='+f.k).join('\t'));i32(7,13,1,ln.length);put(ln);
+ const enc=te.encode('UTF-8');i32(7,20,1,enc.length);put(enc);
+ i32(999,0);
+ const EPOCH=Date.UTC(1582,9,14)/1000;
+ for(const r of rows)for(const f of VARS){const t=vtype(f),x=r[f.k];
+  if(t==='str'){const n=segs(f)*8,a=new Uint8Array(n).fill(32);let b=te.encode(clean(x));if(b.length>w[f.k]){b=b.slice(0,w[f.k]);while(b.length&&(b[b.length-1]&0xC0)===0x80)b=b.slice(0,-1);if(b.length&&b[b.length-1]>=0xC0)b=b.slice(0,-1)}a.set(b);put(a)}
+  else if(t==='date'){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(x||'');f64(m?Date.UTC(+m[1],m[2]-1,+m[3])/1000-EPOCH:SYSMIS)}
+  else if(t==='time'){const m=/^(\d\d?):(\d\d)/.exec(x||'');f64(m?m[1]*3600+m[2]*60:SYSMIS)}
+  else f64(x===''||x==null||!isFinite(+x)?SYSMIS:+x)}
+ const out=new Uint8Array(len);let o=0;for(const b of B){out.set(b,o);o+=b.byteLength}return out}
+
+/* store-only ZIP */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=a=>{let c=-1;for(let i=0;i<a.length;i++)c=CRC[(c^a[i])&255]^(c>>>8);return(c^-1)>>>0};
+function zip(files){const te=new TextEncoder(),parts=[],cd=[];let off=0;const d=new Date(),dt=((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1)),dd=(((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate());
+ for(const[n,data]of files){const nb=te.encode(n),b=typeof data==='string'?te.encode(data):data,c=crc32(b);
+  const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(10,dt,true);h.setUint16(12,dd,true);h.setUint32(14,c,true);h.setUint32(18,b.length,true);h.setUint32(22,b.length,true);h.setUint16(26,nb.length,true);
+  parts.push(new Uint8Array(h.buffer),nb,b);
+  const e=new DataView(new ArrayBuffer(46));e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);e.setUint16(6,20,true);e.setUint16(8,0x0800,true);e.setUint16(12,dt,true);e.setUint16(14,dd,true);e.setUint32(16,c,true);e.setUint32(20,b.length,true);e.setUint32(24,b.length,true);e.setUint16(28,nb.length,true);e.setUint32(42,off,true);
+  cd.push(new Uint8Array(e.buffer),nb);off+=30+nb.length+b.length}
+ const cdl=cd.reduce((s,a)=>s+a.length,0),end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,cdl,true);end.setUint32(16,off,true);
+ return new Blob([...parts,...cd,new Uint8Array(end.buffer)],{type:'application/zip'})}
+function codebook(){return ['Variable\tLabel\tType\tValues'].concat(VARS.map(f=>[f.k,asc(f.l+(f.u?' ('+f.u+')':'')),f.t==='calc'?'auto-calculated':vtype(f),f.o?f.o.map(([c,l])=>c+'='+asc(l.replace(/\s+/g,' '))).join('; '):''].join('\t'))).join('\r\n')}
+
+/* ================= FILE OUTPUT ================= */
+const canPick=typeof window.showDirectoryPicker==='function';
+async function writeFile(dir,name,data){const fh=await dir.getFileHandle(name,{create:true});const w=await fh.createWritable();await w.write(data);await w.close()}
+async function ensureDir(){if(!dirH)return false;try{let p=await dirH.queryPermission({mode:'readwrite'});if(p!=='granted')p=await dirH.requestPermission({mode:'readwrite'});dirOK=p==='granted'}catch(e){dirOK=false}return dirOK}
+async function pickDir(){try{dirH=await window.showDirectoryPicker({id:'epiduralrct',mode:'readwrite'});dirOK=true;await store.setKV('dir',dirH);toast('Folder set: '+dirH.name);for(const r of recs)await folderBackup(r);renderExport()}catch(e){if(e.name!=='AbortError')toast('This browser blocked folder access here; files will download instead.')}}
+async function deliver(files,zipName){
+ if(dirH&&await ensureDir()){try{const sub=await dirH.getDirectoryHandle('exports',{create:true});for(const[n,d]of files)await writeFile(sub,n,typeof d==='string'?d:new Blob([d]));toast(`Saved ${files.length} file${files.length>1?'s':''} to ${dirH.name}/exports`);return}catch(e){toast('Folder write failed, downloading instead')}}
+ if(dl){const one=files.length===1&&/\.(csv|json|txt)$/.test(files[0][0]);try{await dl.save(one?{filename:files[0][0],data:files[0][1]}:{filename:zipName,data:zip(files)});toast('Download started')}catch(e){toast(e.code==='declined'?'Download cancelled':'Download not available here ('+(e.code||e.message)+')')}return}
+ const blob=files.length===1?new Blob([files[0][1]]):zip(files),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=files.length===1?files[0][0]:zipName;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast('Download started')}
+async function exportSPSS(kind){await flush();if(!recs.length)return toast('No records to export yet');
+ const rows=rowsOf([...recs].sort((a,b)=>String(a.v.serial_no||'').localeCompare(String(b.v.serial_no||''),undefined,{numeric:true}))),base='EpiduralRCT_'+stamp();
+ const all=[[base+'.sav',buildSAV(rows)],[base+'.csv',buildCSV(rows)],[base+'_syntax.sps',buildSPS(rows,base+'.csv',base+'_from_syntax.sav')],[base+'_codebook.txt',codebook()]];
+ const pick={sav:[all[0]],csv:[all[1]],all}[kind]||all;await deliver(pick,base+'_SPSS.zip')}
+async function exportJSON(){await flush();await deliver([['EpiduralRCT_backup_'+stamp()+'.json',JSON.stringify({app:'epidural-rct-proforma',version:1,exported:new Date().toISOString(),records:recs},null,1)]],'backup.zip')}
+async function restore(file){try{const j=JSON.parse(await file.text());const list=Array.isArray(j)?j:j.records;if(!Array.isArray(list))throw new Error('not a backup file');let add=0,upd=0,skip=0;
+ for(const r of list){if(!r||!r.id||!r.v){skip++;continue}const ex=recs.find(x=>x.id===r.id);if(!ex){recs.push(r);add++;await store.put(r)}else if((r.updated||0)>(ex.updated||0)){Object.assign(ex,r);upd++;await store.put(r)}else skip++}
+ toast(`Restore: ${add} added, ${upd} updated, ${skip} unchanged`);renderExport()}catch(e){toast('Could not read that file: '+e.message)}}
+function renderExport(){view='export';$('#chips').classList.add('hide');
+ main.innerHTML=`<div class="card"><h2>Export and backup</h2><p class="sub">${recs.length} record${recs.length===1?'':'s'} on this device. Each record is saved automatically as you type.</p>
+ <h3>Save folder</h3>${canPick?`<p class="note">Choose a folder on this device (for example <code>Documents/EpiduralRCT</code>). Every record is then also written there as a JSON file in <code>records/</code>, and every export goes into <code>exports/</code>.</p>
+ <div class="bar"><button class="btn" id="bDir">${dirH?'Change folder':'Choose folder'}</button>${dirH?`<span class="note">Current folder: <b>${esc(dirH.name)}</b> ${dirOK?'(connected)':''}</span>${dirOK?'':'<button class="btn" id="bRe">Reconnect folder</button>'}`:''}</div>`:`<p class="note">This browser cannot pick a folder (folder saving works in Chrome or Edge on a computer). Exports download to the device's Downloads folder; move them into your study folder from there.</p>`}
+ <h3>SPSS export</h3><p class="note">One row per patient (wide format). Categorical answers are numeric codes with value labels; MAP, BMI, APGAR totals and counts are included as computed variables.</p>
+ <div class="bar"><button class="btn p" id="bAll">Export SPSS package (.sav, .csv, .sps, codebook)</button>${dl?'':'<button class="btn" id="bSav">.sav only</button>'}<button class="btn" id="bCsv">.csv only</button></div>
+ <p class="note">Open the <b>.sav</b> file directly in IBM SPSS: variable labels, value labels and measurement levels are already set. The <b>.csv + .sps</b> pair is a fallback: open the .sps in SPSS, set the folder path on the CD line, and run it.</p>
+ <h3>Backup</h3><p class="note">A JSON backup holds every record exactly as entered. Restore merges it into this device, keeping the newer copy of each patient, so it also moves data between phones.</p>
+ <div class="bar"><button class="btn" id="bJson">Download JSON backup</button><button class="btn" id="bRest">Restore from backup…</button></div></div>
+ <div class="card"><h3 style="margin-top:0">Install on a phone or computer</h3><p class="note">Open this app's web address in Chrome (Android, Windows, Mac) and choose <b>Install app</b> or <b>Add to Home screen</b>; on iPhone use Safari › Share › Add to Home Screen. After the first visit it works offline. Data stays on the device it was entered on until you export it.</p>
+ <div class="kv"><span>Variables</span><b>${VARS.length}</b><span>Storage</span><b>${mode==='idb'?'IndexedDB (on device)':mode==='ls'?'Local storage':'Memory only'}</b><span>Offline</span><b id="swst">checking…</b></div></div>`;
+ const on=(id,fn)=>{const e=$('#'+id);e&&(e.onclick=fn)};
+ on('bDir',pickDir);on('bRe',async()=>{await ensureDir();renderExport()});on('bAll',()=>exportSPSS('all'));on('bSav',()=>exportSPSS('sav'));on('bCsv',()=>exportSPSS('csv'));on('bJson',exportJSON);on('bRest',()=>$('#fileIn').click());
+ $('#swst').textContent='Standalone offline file: no internet needed'}
+$('#fileIn').onchange=e=>{const f=e.target.files[0];e.target.value='';f&&restore(f)};
+$('#bHome').onclick=async()=>{await flush();renderList();window.scrollTo(0,0)};
+$('#bExport').onclick=async()=>{await flush();renderExport();window.scrollTo(0,0)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+window.addEventListener('pagehide',flush);
+
+/* ================= BOOT ================= */
+(async()=>{
+ try{idb=await openDB()}catch(e){try{localStorage.setItem('_t','1');localStorage.removeItem('_t');mode='ls'}catch(e2){mode='mem'}}
+ try{recs=await store.all()||[]}catch(e){recs=[]}
+ try{const h=await store.getKV('dir');if(h){dirH=h;dirOK=(await h.queryPermission({mode:'readwrite'}))==='granted'}}catch(e){}
+ renderList();
+ if(false)navigator.serviceWorker.register('sw.js').catch(()=>{});
+ if(window.claude&&window.claude.use){try{dl=await window.claude.use('downloads');if(view==='export')renderExport()}catch(e){}}
+ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+})();
+window.__app={VARS,buildSAV,buildCSV,buildSPS,rowsOf,get recs(){return recs},zip,calcAll};
+}
+</script>
+</body>
+</html>
