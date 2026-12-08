@@ -35,7 +35,7 @@ MAP and RR rows in the haemodynamic table.
 - Bromage (Breen): 1-6 = grades I-VI.
 - Nausea/vomiting score 3 is printed cut off on the proforma; labelled "more than one episode of vomiting".
 - Satisfaction: 7 = Very satisfied ... 1 = Strongly dissatisfied.
-- Time fields are clock times (HH:MM); sensory onset times are in seconds as on the form.
+- Time fields are clock times (HH:MM); time to T10 block and time to maximum sensory level are in minutes.
 
 ## Statistical analysis (Analysis button)
 Runs the proposal's analysis plan on the records on that device, fully offline, organised by the 5 specific objectives:
@@ -44,5 +44,10 @@ Shapiro-Wilk normality per group; mean +/- SD or median (IQR); one-way ANOVA (Bo
 two-tailed, alpha 0.05. Ends with the decision on the null hypothesis (primary outcome = hourly NRS from 60 min).
 "Use demo data" shows the output on 90 simulated patients without touching real records. "Download report" saves the full output as HTML.
 All tests were checked against SciPy / scikit-posthocs (76/76 reference checks match).
-New fields for the analysis: Mode of delivery (objective 3) and an automatic total rescue dose (sum of the numbers typed in the top-up dose column).
+New fields for the analysis: Mode of delivery (1 SVD, 2 assisted, 3 operative; objective 3) and an automatic total rescue dose (sum of the numbers typed in the top-up dose column).
 Source: src/app.html + src/stats.js + src/analysis.js; run `python3 build.py` to produce index.html and EpiduralRCT_Offline.html.
+
+## Update 8 Dec 2026
+Bromage, NRS and haemodynamic monitoring extended to 540 min (9 h). Sensory block times now in minutes (t10_min, tmax_min).
+Mode of delivery: 1 SVD, 2 assisted (vacuum/forceps), 3 operative (caesarean). Records saved before this update are converted automatically on opening
+(seconds / 60; old codes vacuum/forceps -> 2, caesarean -> 3), including records restored from older JSON backups.

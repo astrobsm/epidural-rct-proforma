@@ -116,9 +116,9 @@ code{overflow-wrap:anywhere;font-size:13px}
 {
 /* ================= STUDY DEFINITION ================= */
 const YN=[[0,'No'],[1,'Yes']];
-const HT=[0,5,10,15,20,25,30,45,60,75,90,105,120,135,150,165,180,195,210,225];
-const NT=[0,15,30,45,60,75,90,105,120,150,180,210,240,270,300,330,360,390,420,450];
-const BT=[0,5,10,15,20,25,30,60];
+const HT=[0,5,10,15,20,25,30,...Array.from({length:34},(_,i)=>45+15*i)]; /* to 540 min (9 h) */
+const NT=[0,15,30,45,60,75,90,105,120,...Array.from({length:14},(_,i)=>150+30*i)]; /* to 540 min (9 h) */
+const BT=[0,5,10,15,20,25,30,...Array.from({length:17},(_,i)=>60+30*i)]; /* to 540 min (9 h) */
 const BROM=[[1,'I  Complete motor block: unable to move feet or knees'],[2,'II  Almost complete block: able to move feet only'],[3,'III  Partial block: just able to move knees'],[4,'IV  Detectable weakness of hip flexion'],[5,'V  No detectable weakness of hip flexion while supine'],[6,'VI  Able to perform partial knee bend']];
 const LEVELS=[...Array(12)].map((_,i)=>[i+1,'T'+(i+1)]).concat([[13,'L1'],[14,'L2']]);
 const F=(k,l,t,x)=>Object.assign({k,l,t},x||{});
@@ -165,9 +165,9 @@ const S=[
  {id:'onset',title:'Onset of analgesia: sensory block',sub:'T0 is the time the epidural was activated.',items:[
   F('t0_time','Clock time of epidural activation (T0)','time'),
   num('cerv_dil_t0','Cervical dilatation at T0','cm',0,10,1,{hand:1}),
-  num('t10_sec','Time to achieve T10 sensory block','sec',0,7200),
+  num('t10_min','Time to achieve T10 sensory block','min',0,120,1),
   F('max_level30','Maximum level of sensory block at 30 min','cat',{o:LEVELS,sel:1,ord:1}),
-  num('tmax_sec','Time to achieve maximum sensory level','sec',0,7200)]},
+  num('tmax_min','Time to achieve maximum sensory level','min',0,180,1)]},
  {id:'brom',title:'Modified Bromage score (Breen et al.)',sub:'Tap the grade at each time point.',grid:'brom'},
  {id:'haemo',title:'Haemodynamic variables',sub:'MAP is calculated automatically as (SBP + 2 × DBP) / 3. MAP and RR are the handwritten additions.',grid:'haemo'},
  {id:'nrs',title:'Numerical rating scale (pain)',sub:'0 = no pain, 10 = worst pain imaginable.',grid:'nrs'},
@@ -182,7 +182,7 @@ const S=[
   F('ponv_score','Nausea and vomiting score','cat',{o:[[0,'0 No nausea or vomiting'],[1,'1 Nausea but no vomiting'],[2,'2 Both nausea and vomiting'],[3,'3 More than one episode of vomiting']],ord:1,wide:1}),
   F('se_mgmt','21. Management of side effects','long',{wide:1})]},
  {id:'neo',title:'Delivery and newborn outcome',sub:'Mode of delivery is needed for objective 3. APGAR total is added up automatically from the five components.',grid:'apgar',pre:[
-  F('delivery_mode','Mode of delivery','cat',{o:[[1,'Spontaneous vaginal delivery'],[2,'Instrumental: vacuum'],[3,'Instrumental: forceps'],[4,'Caesarean section']],wide:1,add:1})],items:[
+  F('delivery_mode','Mode of delivery','cat',{o:[[1,'SVD (spontaneous vaginal delivery)'],[2,'Assisted delivery (vacuum / forceps)'],[3,'Operative delivery (caesarean section)']],wide:1})],items:[
   num('cord_ph','22. Umbilical cord blood pH','',6.5,7.7,2)]},
  {id:'sat',title:'Patient satisfaction with pain relief',sub:'Item 23.',items:[
   F('satisfaction','Satisfaction','cat',{o:[[7,'Very satisfied'],[6,'Satisfied'],[5,'Somewhat satisfied'],[4,'Not sure'],[3,'Somewhat dissatisfied'],[2,'Dissatisfied'],[1,'Strongly dissatisfied']],ord:1,wide:1}),
@@ -255,7 +255,7 @@ function renderList(){view='list';$('#chips').classList.add('hide');
  $('#q').oninput=e=>{main.dataset.q=e.target.value;const p=e.target.selectionStart;renderList();const n=$('#q');n.focus();n.setSelectionRange(p,p)};
  main.querySelectorAll('tr.rw').forEach(tr=>tr.onclick=()=>openRec(tr.dataset.id));
 }
-async function newRec(){const r={id:uid(),created:Date.now(),updated:Date.now(),v:{date_enrol:today()}};calcAll(r.v);recs.push(r);await store.put(r);openRec(r.id)}
+async function newRec(){const r={id:uid(),created:Date.now(),updated:Date.now(),v:{date_enrol:today(),_schema:2}};calcAll(r.v);recs.push(r);await store.put(r);openRec(r.id)}
 function openRec(id){cur=recs.find(r=>r.id===id);sec=0;view='form';renderForm()}
 
 /* ================= RENDER: FORM ================= */
@@ -399,8 +399,13 @@ async function exportSPSS(kind){await flush();if(!recs.length)return toast('No r
  const all=[[base+'.sav',buildSAV(rows)],[base+'.csv',buildCSV(rows)],[base+'_syntax.sps',buildSPS(rows,base+'.csv',base+'_from_syntax.sav')],[base+'_codebook.txt',codebook()]];
  const pick={sav:[all[0]],csv:[all[1]],all}[kind]||all;await deliver(pick,base+'_SPSS.zip')}
 async function exportJSON(){await flush();await deliver([['EpiduralRCT_backup_'+stamp()+'.json',JSON.stringify({app:'epidural-rct-proforma',version:1,exported:new Date().toISOString(),records:recs},null,1)]],'backup.zip')}
+/* schema 2 (8 Dec 2026): sensory times in minutes; delivery mode 1 SVD / 2 assisted / 3 operative */
+function migrate(r){const v=r.v;if((v._schema||1)>=2)return false;
+ for(const[o,n]of[['t10_sec','t10_min'],['tmax_sec','tmax_min']]){if(v[o]!==undefined&&v[o]!==''&&(v[n]===undefined||v[n]==='')&&isFinite(+v[o]))v[n]=+(+v[o]/60).toFixed(1);delete v[o]}
+ const dm=+v.delivery_mode;if(v.delivery_mode!==undefined&&v.delivery_mode!=='')v.delivery_mode=dm===4?3:dm===2||dm===3?2:dm;
+ v._schema=2;return true}
 async function restore(file){try{const j=JSON.parse(await file.text());const list=Array.isArray(j)?j:j.records;if(!Array.isArray(list))throw new Error('not a backup file');let add=0,upd=0,skip=0;
- for(const r of list){if(!r||!r.id||!r.v){skip++;continue}const ex=recs.find(x=>x.id===r.id);if(!ex){recs.push(r);add++;await store.put(r)}else if((r.updated||0)>(ex.updated||0)){Object.assign(ex,r);upd++;await store.put(r)}else skip++}
+ for(const r of list){if(!r||!r.id||!r.v){skip++;continue}migrate(r);const ex=recs.find(x=>x.id===r.id);if(!ex){recs.push(r);add++;await store.put(r)}else if((r.updated||0)>(ex.updated||0)){Object.assign(ex,r);upd++;await store.put(r)}else skip++}
  toast(`Restore: ${add} added, ${upd} updated, ${skip} unchanged`);renderExport()}catch(e){toast('Could not read that file: '+e.message)}}
 function renderExport(){view='export';$('#chips').classList.add('hide');
  main.innerHTML=`<div class="card"><h2>Export and backup</h2><p class="sub">${recs.length} record${recs.length===1?'':'s'} on this device. Each record is saved automatically as you type.</p>
@@ -428,6 +433,7 @@ window.addEventListener('pagehide',flush);
 (async()=>{
  try{idb=await openDB()}catch(e){try{localStorage.setItem('_t','1');localStorage.removeItem('_t');mode='ls'}catch(e2){mode='mem'}}
  try{recs=await store.all()||[]}catch(e){recs=[]}
+ for(const r of recs)if(migrate(r))try{await store.put(r)}catch(e){}
  try{const h=await store.getKV('dir');if(h){dirH=h;dirOK=(await h.queryPermission({mode:'readwrite'}))==='granted'}}catch(e){}
  renderList();
  if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});

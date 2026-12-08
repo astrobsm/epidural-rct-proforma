@@ -10,7 +10,7 @@ function derive(v){v=Object.assign({},v);calcAll(v);
  const t=NT.find(t=>NUMV(v['nrs_'+t])&&+v['nrs_'+t]<4);v.onset_nrs4=t===undefined?'':t;
  const nr=NT.map(t=>v['nrs_'+t]).filter(NUMV).map(Number);v.nrs_mean=nr.length?nr.reduce((a,b)=>a+b,0)/nr.length:'';
  const br=BT.map(t=>v['brom_'+t]).filter(NUMV).map(Number);v.brom_worst=br.length?Math.min(...br):'';v.motor_block=br.length?(br.some(x=>x<=4)?1:0):'';
- const dm=+v.delivery_mode;v.instrumental=NUMV(v.delivery_mode)?(dm===2||dm===3?1:0):'';v.caesarean=NUMV(v.delivery_mode)?(dm===4?1:0):'';
+ const dm=+v.delivery_mode;v.instrumental=NUMV(v.delivery_mode)?(dm===2?1:0):'';v.caesarean=NUMV(v.delivery_mode)?(dm===3?1:0):'';
  v.any_rescue=NUMV(v.topup_n)?(+v.topup_n>0?1:0):'';
  for(const m of APT)v[`apgar${m}_low`]=NUMV(v[`apgar${m}_total`])?(+v[`apgar${m}_total`]<7?1:0):'';
  v.ph_low=NUMV(v.cord_ph)?(+v.cord_ph<7.2?1:0):'';v.satisfied=NUMV(v.satisfaction)?(+v.satisfaction>=5?1:0):'';
@@ -69,10 +69,10 @@ function analysisHTML(){const D=dataset(),N=GRP.map(([g])=>D.filter(v=>+v.group=
  const C=(k,l,d,o)=>contRow(D,k,l,d,o),K=(k,l,lv)=>catRow(D,k,l,lv);
  const base=[C('age','Age (years)',1),C('weight','Weight (kg)',1),C('height','Height (m)',2),C('bmi','BMI (kg/m²)',1),C('parity','Parity',0,{ordinal:1}),C('ga_weeks','Gestational age (weeks)',1),C('cerv_dil_t0','Cervical dilatation at T0 (cm)',1),C('pre_sbp','Baseline systolic BP (mmHg)',0),C('pre_dbp','Baseline diastolic BP (mmHg)',0),C('pre_map','Baseline MAP (mmHg)',0),C('pre_hr','Baseline heart rate (bpm)',0),C('pre_spo2','Baseline SpO₂ (%)',0),C('hb','Haemoglobin (g/dL)',1),C('pcv','PCV (%)',1)];
  const baseC=[K('asa','ASA physical status',BYK.asa.o),K('marital','Marital status',BYK.marital.o)];
- const o1a=[C('t10_sec','Onset: time to T10 sensory block (sec)',0),C('onset_nrs4','Onset: time to NRS < 4 (min)',0),C('tmax_sec','Time to maximum sensory level (sec)',0),C('max_level30','Maximum sensory level at 30 min (1 = T1 … 12 = T12)',0,{ordinal:1})];
+ const o1a=[C('t10_min','Onset: time to T10 sensory block (min)',1),C('onset_nrs4','Onset: time to NRS < 4 (min)',0),C('tmax_min','Time to maximum sensory level (min)',1),C('max_level30','Maximum sensory level at 30 min (1 = T1 … 12 = T12)',0,{ordinal:1})];
  const o1b=NT.map(t=>C('nrs_'+t,`NRS at ${t} min${t===0?' (baseline)':t%60===0?' (hourly)':''}`,1,{ordinal:1,hourly:t>0&&t%60===0})).concat([C('nrs_mean','Mean NRS over all recorded time points',1)]);
  const o2=[C('topup_n','Number of rescue boluses',0,{ordinal:1}),C('topup_dose_total','Total rescue dose (unit as entered)',1)];const o2c=[K('any_rescue','Needed any rescue analgesia',YES)];
- const o3=[K('delivery_mode','Mode of delivery',BYK.delivery_mode.o),K('instrumental','Instrumental (assisted) delivery',YES),K('caesarean','Caesarean section (operative delivery)',YES)];
+ const o3=[K('delivery_mode','Mode of delivery',BYK.delivery_mode.o),K('instrumental','Assisted (instrumental) delivery',YES),K('caesarean','Operative delivery (caesarean section)',YES)];
  const o4s=[K('satisfaction','Maternal satisfaction (7-point Likert)',BYK.satisfaction.o),K('satisfied','Satisfied (score 5–7)',YES)];const o4k=[C('satisfaction','Satisfaction score (1–7)',0,{ordinal:1})];
  const se=yesOnly([['se_hypotension','Hypotension'],['se_bradycardia','Bradycardia'],['se_nausea','Nausea'],['se_vomiting','Vomiting'],['se_pruritus','Pruritus'],['se_sedation','Sedation'],['motor_block','Motor block (Bromage grade I–IV at any time)'],['se_resp_dep','Respiratory depression'],['se_headache','Headache'],['se_shivering','Shivering'],['se_backache','Backache'],['se_voiding','Difficulty voiding']].map(([k,l])=>K(k,l,YES)));
  const o4o=[C('ramsay','Ramsay sedation score',0,{ordinal:1}),C('pruritus_score','Pruritus score (0–2)',0,{ordinal:1}),C('ponv_score','Nausea and vomiting score (0–3)',0,{ordinal:1}),C('brom_worst','Worst (lowest) Bromage grade',0,{ordinal:1})];
@@ -90,7 +90,7 @@ function analysisHTML(){const D=dataset(),N=GRP.map(([g])=>D.filter(v=>+v.group=
  <section class="obj"><h3>Objective 1. Onset of analgesia and pain scores (NRS)</h3>${contTable(o1a,'Table 2. Onset of analgesia','Onset by NRS is the first recorded time point with NRS below 4.')}
  ${lineChart(D,t=>'nrs_'+t,NT,'Figure 1. Median pain score (NRS 0–10) over time',10,'Primary outcome: hourly pain scores (rows marked hourly in Table 3).')}${contTable(o1b,'Table 3. Pain scores (NRS) at each time point','NRS is an ordinal 0–10 score, so groups are compared with the Kruskal-Wallis test. Hourly time points (primary outcome) are shaded.')}</section>
  <section class="obj"><h3>Objective 2. Rescue analgesic consumption</h3>${contTable(o2,'Table 4. Rescue boluses and total rescue dose','The total dose is the sum of the numbers typed in the top-up dose column.')}${catTable(o2c,'Table 4b. Need for rescue analgesia')}</section>
- <section class="obj"><h3>Objective 3. Caesarean section and instrumental delivery</h3>${catTable(o3,'Table 5. Mode of delivery')}</section>
+ <section class="obj"><h3>Objective 3. Operative (caesarean) and assisted (instrumental) delivery</h3>${catTable(o3,'Table 5. Mode of delivery')}</section>
  <section class="obj"><h3>Objective 4. Maternal satisfaction and side effects</h3>${catTable(o4s,'Table 6. Maternal satisfaction')}${contTable(o4k,'Table 6b. Satisfaction score compared as an ordinal scale')}
  ${barChart(se,'Figure 2. Incidence of maternal side effects')}${catTable(se,'Table 7. Side effect profile (patients with the event)')}${contTable(o4o,'Table 8. Sedation, pruritus, nausea/vomiting and motor block scores')}</section>
  <section class="obj"><h3>Objective 5. Foetal outcome: APGAR score and umbilical artery pH</h3>${contTable(o5,'Table 9. APGAR scores and umbilical artery pH')}${catTable(o5c,'Table 10. Low APGAR and acidaemia')}</section>
@@ -124,12 +124,12 @@ async function downloadReport(){if(!anaHTML)return;const css=document.querySelec
 function demoData(){let s=12345;const r=()=>{s=(s*16807)%2147483647;return s/2147483647},n=()=>Math.sqrt(-2*Math.log(r()))*Math.cos(2*Math.PI*r()),cl=(x,a,b)=>Math.max(a,Math.min(b,x)),out=[];
  for(const g of [1,2,3])for(let i=0;i<30;i++){const v={group:g,serial_no:`D${g}${String(i+1).padStart(2,'0')}`,age:Math.round(28+5*n()),weight:+(75+10*n()).toFixed(1),height:+(1.62+0.06*n()).toFixed(2),parity:Math.floor(r()*4),ga_weeks:+(39+1.2*n()).toFixed(1),cerv_dil_t0:Math.round(cl(5+1*n(),4,8)),asa:r()<0.8?2:1,marital:r()<0.95?2:1,
   pre_sbp:Math.round(120+10*n()),pre_dbp:Math.round(75+8*n()),pre_hr:Math.round(88+10*n()),pre_spo2:Math.round(cl(98+1*n(),94,100)),hb:+(11.5+1*n()).toFixed(1),pcv:+(34+3*n()).toFixed(1)};
-  v.t10_sec=Math.round(Math.exp(Math.log([540,660,900][g-1])+0.3*n()));v.tmax_sec=Math.round(v.t10_sec*1.8+120*r());v.max_level30=Math.round(cl(8+(g===3?1:0)+1.2*n(),4,12));
-  const base=[1.8,2.4,3.2][g-1];NT.forEach((t,j)=>{if(t>360&&r()<0.5)return;v['nrs_'+t]=j===0?Math.round(cl(8+1*n(),6,10)):Math.round(cl(base+0.003*t+1.2*n(),0,10))});
+  v.t10_min=+Math.exp(Math.log([9,11,15][g-1])+0.3*n()).toFixed(1);v.tmax_min=+(v.t10_min*1.8+2*r()).toFixed(1);v.max_level30=Math.round(cl(8+(g===3?1:0)+1.2*n(),4,12));
+  const base=[1.8,2.4,3.2][g-1];NT.forEach((t,j)=>{if(t>360&&r()<0.4)return;v['nrs_'+t]=j===0?Math.round(cl(8+1*n(),6,10)):Math.round(cl(base+0.003*t+1.2*n(),0,10))});
   BT.forEach(t=>v['brom_'+t]=Math.round(cl(5.6-(g!==3?0.3:0)+0.6*n(),3,6)));
   HT.forEach(t=>{if(t>180&&r()<0.4)return;v['hr_'+t]=Math.round(85+8*n()-(g===1?3:0));v['sbp_'+t]=Math.round(115+10*n()-(g===1?4:0));v['dbp_'+t]=Math.round(70+7*n());v['spo2_'+t]=Math.round(cl(98+n(),94,100));v['rr_'+t]=Math.round(16+2*n())});
   const k=Math.max(0,Math.round([0.4,0.8,1.6][g-1]+0.9*n()));for(let j=1;j<=k;j++){v[`topup${j}_drug`]='Bupivacaine 0.125%';v[`topup${j}_dose`]=String(10)}
-  const u=r();v.delivery_mode=u<[0.08,0.1,0.12][g-1]?4:u<[0.2,0.2,0.18][g-1]?2:1;
+  const u=r();v.delivery_mode=u<[0.08,0.1,0.12][g-1]?3:u<[0.2,0.2,0.18][g-1]?2:1;
   v.se_pruritus=r()<[0.3,0.05,0.03][g-1]?1:0;v.se_nausea=r()<[0.1,0.3,0.08][g-1]?1:0;v.se_vomiting=r()<[0.05,0.2,0.05][g-1]?1:0;v.se_hypotension=r()<0.12?1:0;v.se_bradycardia=r()<0.05?1:0;v.se_sedation=r()<[0.1,0.2,0.05][g-1]?1:0;v.se_resp_dep=0;v.se_headache=r()<0.05?1:0;v.se_shivering=r()<0.15?1:0;v.se_backache=r()<0.1?1:0;v.se_voiding=r()<0.08?1:0;
   v.ramsay=v.se_sedation?3:2;v.pruritus_score=v.se_pruritus?(r()<0.8?1:2):0;v.ponv_score=v.se_vomiting?2:v.se_nausea?1:0;
   for(const m of APT)for(const [c] of APG)v[`apgar${m}_${c}`]=m===1?(r()<0.25?1:2):(r()<0.06?1:2);
