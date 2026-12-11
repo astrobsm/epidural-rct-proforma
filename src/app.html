@@ -181,7 +181,12 @@ const S=[
   F('pruritus_score','Pruritus score','cat',{o:[[0,'0 No pruritus'],[1,'1 Mild'],[2,'2 Severe']],ord:1,wide:1}),
   F('ponv_score','Nausea and vomiting score','cat',{o:[[0,'0 No nausea or vomiting'],[1,'1 Nausea but no vomiting'],[2,'2 Both nausea and vomiting'],[3,'3 More than one episode of vomiting']],ord:1,wide:1}),
   F('se_mgmt','21. Management of side effects','long',{wide:1})]},
- {id:'neo',title:'Delivery and newborn outcome',sub:'Mode of delivery is needed for objective 3. APGAR total is added up automatically from the five components.',grid:'apgar',pre:[
+ {id:'neo',title:'Delivery and newborn outcome',sub:'TFD and TAD are clock times; durations are worked out from T0 (sensory block section), and a time past midnight is counted as the next day. Mode of delivery is needed for objective 3. APGAR total is added up automatically from the five components.',grid:'apgar',pre:[
+  F('tfd_time','TFD: time at full cervical dilatation','time',{hand:1}),
+  F('tad_time','TAD: time at delivery','time',{hand:1}),
+  F('dur_t0_tfd','T0 to full dilatation (auto)','calc',{u:'min',d:0,calc:v=>tdiff(v.t0_time,v.tfd_time)}),
+  F('dur_stage2','Full dilatation to delivery, TFD to TAD (auto)','calc',{u:'min',d:0,calc:v=>tdiff(v.tfd_time,v.tad_time)}),
+  F('dur_t0_tad','T0 to delivery (auto)','calc',{u:'min',d:0,calc:v=>tdiff(v.t0_time,v.tad_time)}),
   F('delivery_mode','Mode of delivery','cat',{o:[[1,'SVD (spontaneous vaginal delivery)'],[2,'Assisted delivery (vacuum / forceps)'],[3,'Operative delivery (caesarean section)']],wide:1})],items:[
   num('cord_ph','22. Umbilical cord blood pH','',6.5,7.7,2)]},
  {id:'sat',title:'Patient satisfaction with pain relief',sub:'Item 23.',items:[
@@ -193,6 +198,8 @@ const HROWS=[['hr','HR','Heart rate','bpm',30,200],['sbp','SBP','Systolic BP','m
 const APG=[['app','Appearance'],['pul','Pulse'],['gri','Grimace'],['act','Activity'],['res','Respiration']];
 const APT=[1,5,10];
 const NTOP=10;
+/* minutes between two clock times (HH:MM); crossing midnight adds 24 h */
+function tdiff(a,b){const m=s=>{const r=/^(\d\d?):(\d\d)/.exec(s||'');return r?+r[1]*60+ +r[2]:null};const x=m(a),y=m(b);if(x==null||y==null)return null;let d=y-x;if(d<0)d+=1440;return d}
 function mapOf(s,d){s=parseFloat(s);d=parseFloat(d);return isFinite(s)&&isFinite(d)&&s>0&&d>0?(s+2*d)/3:null}
 /* grid field definitions (flat) */
 const GRID={

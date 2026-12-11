@@ -51,3 +51,6 @@ Source: src/app.html + src/stats.js + src/analysis.js; run `python3 build.py` to
 Bromage, NRS and haemodynamic monitoring extended to 540 min (9 h). Sensory block times now in minutes (t10_min, tmax_min).
 Mode of delivery: 1 SVD, 2 assisted (vacuum/forceps), 3 operative (caesarean). Records saved before this update are converted automatically on opening
 (seconds / 60; old codes vacuum/forceps -> 2, caesarean -> 3), including records restored from older JSON backups.
+
+## Update 11 Dec 2026
+Added TFD (time at full cervical dilatation) and TAD (time at delivery) as clock times in the delivery section, with automatic durations: T0 to TFD, TFD to TAD (second stage) and T0 to TAD, in minutes (crossing midnight counts as the next day). Analysed under objective 3 (Table 5b).
