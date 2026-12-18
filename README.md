@@ -54,3 +54,6 @@ Mode of delivery: 1 SVD, 2 assisted (vacuum/forceps), 3 operative (caesarean). R
 
 ## Update 11 Dec 2026
 Added TFD (time at full cervical dilatation) and TAD (time at delivery) as clock times in the delivery section, with automatic durations: T0 to TFD, TFD to TAD (second stage) and T0 to TAD, in minutes (crossing midnight counts as the next day). Analysed under objective 3 (Table 5b).
+
+## Update 18 Dec 2026: Recover data
+Top-bar button **Recover data** searches: the app database, an automatic safety copy of every record (kept in browser localStorage), all other storage of this browser for the app, a chosen folder (recursively, e.g. Downloads or WhatsApp Documents) and chosen backup files, then restores missing or newer records (never overwrites with older data; records deleted on purpose are only restored on request). The app checks automatically when it opens and shows a banner if records are found elsewhere, and reminds you to download a JSON backup when unsaved changes are older than 12 hours. Data in another browser, a private/incognito tab, or cleared browser data cannot be reached by any web page.

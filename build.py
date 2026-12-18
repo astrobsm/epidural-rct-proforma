@@ -4,6 +4,7 @@ import base64, pathlib
 root = pathlib.Path(__file__).parent
 app = (root/'src/app.html').read_text()
 app = app.replace('/*@@STATS@@*/', (root/'src/stats.js').read_text())
+app = app.replace('/*@@RECOVER@@*/', (root/'src/recover.js').read_text())
 app = app.replace('/*@@ANALYSIS@@*/', (root/'src/analysis.js').read_text())
 assert '@@' not in app
 (root/'index.html').write_text(app)

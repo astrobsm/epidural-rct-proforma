@@ -102,6 +102,7 @@ code{overflow-wrap:anywhere;font-size:13px}
 <div class="stick"><header class="top"><div class="row">
   <h1>Epidural RCT Proforma <small>Bupivacaine + Fentanyl vs Bupivacaine + Tramadol vs Bupivacaine only, labour analgesia</small></h1>
   <span class="save" id="saveState"></span>
+  <button class="tb" id="bRec" title="Search this device for lost records">Recover data</button>
   <button class="tb" id="bHome">Records</button>
   <button class="tb" id="bAna">Analysis</button>
   <button class="tb" id="bExport">Export</button>
@@ -111,6 +112,7 @@ code{overflow-wrap:anywhere;font-size:13px}
 <div class="dlg" id="dlg"><div class="card"><h3 id="dlgT" style="margin-top:0"></h3><p id="dlgB"></p><div class="pager"><button class="btn" id="dlgNo">Cancel</button><button class="btn p" id="dlgYes">OK</button></div></div></div>
 <div class="toast" id="toast"></div>
 <input type="file" id="fileIn" accept=".json,application/json" class="hide">
+<input type="file" id="fileMulti" accept=".json,application/json" multiple class="hide">
 <script>/* ===== Statistics engine (offline, no libraries). Methods follow IBM SPSS defaults where they exist. ===== */
 var Stats=(function(){
 'use strict';
@@ -345,16 +347,16 @@ function renderList(){view='list';$('#chips').classList.add('hide');
  const q=(main.dataset.q||'').toLowerCase();
  const rows=recs.filter(r=>!q||[r.v.serial_no,r.v.ward,r.v.diagnosis].join(' ').toLowerCase().includes(q)).sort((a,b)=>String(a.v.serial_no||'').localeCompare(String(b.v.serial_no||''),undefined,{numeric:true}));
  const g=k=>recs.filter(r=>r.v.group==k).length;
- main.innerHTML=`${mode!=='idb'?`<div class="banner">This browser is not allowing permanent storage here (${mode==='ls'?'using basic storage':'data held in memory only'}). Export a JSON backup after every session.</div>`:''}
+ main.innerHTML=`${backupBanner()}${mode!=='idb'?`<div class="banner">This browser is not allowing permanent storage here (${mode==='ls'?'using basic storage':'data held in memory only'}). Export a JSON backup after every session.</div>`:''}
  <div class="card"><h2>Study records</h2><p class="sub">${recs.length} patient${recs.length===1?'':'s'} entered · Bupivacaine + Fentanyl: ${g(1)} · Bupivacaine + Tramadol: ${g(2)} · Bupivacaine only: ${g(3)}${dirH?` · Saving to folder <b>${esc(dirH.name)}</b>${dirOK?'':' (tap Export to reconnect)'}`:''}</p>
  <div class="bar"><button class="btn p" id="bNew">+ New patient</button><input type="text" id="q" placeholder="Search serial no, ward, diagnosis" value="${esc(main.dataset.q||'')}"></div>
  ${rows.length?`<table class="list"><thead><tr><th>Serial no</th><th>Group</th><th class="hm">Date</th><th>Complete</th><th class="hm">Last saved</th></tr></thead><tbody>${rows.map(r=>`<tr class="rw" data-id="${esc(r.id)}"><td><b>${esc(r.v.serial_no||'(no serial)')}</b></td><td>${r.v.group==1?'Bup + Fentanyl':r.v.group==2?'Bup + Tramadol':r.v.group==3?'Bup only':'<span class="note">not set</span>'}</td><td class="hm">${esc(r.v.date_enrol||'')}</td><td><div class="meter"><i style="width:${compl(r)}%"></i></div><span class="note">${compl(r)}%</span></td><td class="hm note">${esc(new Date(r.updated).toLocaleString())}</td></tr>`).join('')}</tbody></table>`:`<div class="empty">${recs.length?'No record matches the search.':'No patients yet. Tap “New patient” to start the first proforma.<br><br>Entered patients in another copy of this app, another browser or another device? Download a JSON backup there (Export › Download JSON backup), then bring it in here:<br><br><button class="btn" id="bImp">Import records from a backup file</button>'}</div>`}
  </div>`;
- $('#bNew').onclick=newRec;const bi=$('#bImp');bi&&(bi.onclick=()=>$('#fileIn').click());
+ bindBanner();$('#bNew').onclick=newRec;const bi=$('#bImp');bi&&(bi.onclick=()=>$('#fileIn').click());
  $('#q').oninput=e=>{main.dataset.q=e.target.value;const p=e.target.selectionStart;renderList();const n=$('#q');n.focus();n.setSelectionRange(p,p)};
  main.querySelectorAll('tr.rw').forEach(tr=>tr.onclick=()=>openRec(tr.dataset.id));
 }
-async function newRec(){const r={id:uid(),created:Date.now(),updated:Date.now(),v:{date_enrol:today(),_schema:2}};calcAll(r.v);recs.push(r);await store.put(r);openRec(r.id)}
+async function newRec(){const r={id:uid(),created:Date.now(),updated:Date.now(),v:{date_enrol:today(),_schema:2}};calcAll(r.v);recs.push(r);await store.put(r);mirrorSave(r);openRec(r.id)}
 function openRec(id){cur=recs.find(r=>r.id===id);sec=0;view='form';renderForm()}
 
 /* ================= RENDER: FORM ================= */
@@ -391,7 +393,7 @@ function renderForm(){
  });
  $('#bPrev').onclick=()=>{sec--;renderForm();window.scrollTo(0,0)};
  $('#bNext').onclick=async()=>{if(sec<S.length-1){sec++;renderForm();window.scrollTo(0,0)}else{await flush();renderList();toast('Record saved')}};
- const d=$('#bDel');d&&(d.onclick=async()=>{if(await ask('Delete this record?',`Patient ${v.serial_no||'(no serial)'} will be removed from this device. Exported files are not affected.`,'Delete')){await store.del(cur.id);recs=recs.filter(r=>r!==cur);cur=null;renderList();toast('Record deleted')}});
+ const d=$('#bDel');d&&(d.onclick=async()=>{if(await ask('Delete this record?',`Patient ${v.serial_no||'(no serial)'} will be removed from this device. Exported files are not affected.`,'Delete')){await store.del(cur.id);mirrorDel(cur.id);recs=recs.filter(r=>r!==cur);cur=null;renderList();toast('Record deleted')}});
 }
 function check(f,el){if(!f||f.t!=='num')return;const x=el.value,m=$('#m_'+f.k);let w='';if(x!==''){const n=+x;if(!isFinite(n))w='Not a number';else if(f.min!=null&&(n<f.min||n>f.max))w=`Outside usual range ${f.min}–${f.max}. Please re-check.`}el.classList.toggle('bad',!!w);el.title=w;if(m)m.textContent=w}
 function set(k,x){const v=cur.v;v[k]=x;calcAll(v);
@@ -401,7 +403,7 @@ function set(k,x){const v=cur.v;v[k]=x;calcAll(v);
  dirty=true;$('#saveState').textContent='Saving…';clearTimeout(saveT);saveT=setTimeout(flush,500);
  const c=$('#chips .on .pc');c&&(c.textContent=compl(cur,S[sec].fields)+'%')}
 async function flush(){clearTimeout(saveT);if(!dirty||!cur)return;dirty=false;cur.updated=Date.now();
- try{await store.put(JSON.parse(JSON.stringify(cur)));$('#saveState').textContent='Saved '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});folderBackup(cur)}catch(e){$('#saveState').textContent='Not saved!';toast('Could not save: '+e.message)}}
+ try{await store.put(JSON.parse(JSON.stringify(cur)));mirrorSave(cur);$('#saveState').textContent='Saved '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});folderBackup(cur)}catch(e){$('#saveState').textContent='Not saved!';toast('Could not save: '+e.message)}}
 async function folderBackup(r){if(!dirH||!dirOK)return;try{const sub=await dirH.getDirectoryHandle('records',{create:true});const nm=('patient_'+String(r.v.serial_no||r.id).replace(/[^\w.-]+/g,'_')).slice(0,60)+'.json';await writeFile(sub,nm,JSON.stringify(r,null,1))}catch(e){dirOK=false}}
 
 /* ================= EXPORT BUILDERS ================= */
@@ -490,14 +492,14 @@ async function writeFile(dir,name,data){const fh=await dir.getFileHandle(name,{c
 async function ensureDir(){if(!dirH)return false;try{let p=await dirH.queryPermission({mode:'readwrite'});if(p!=='granted')p=await dirH.requestPermission({mode:'readwrite'});dirOK=p==='granted'}catch(e){dirOK=false}return dirOK}
 async function pickDir(){try{dirH=await window.showDirectoryPicker({id:'epiduralrct',mode:'readwrite'});dirOK=true;await store.setKV('dir',dirH);toast('Folder set: '+dirH.name);for(const r of recs)await folderBackup(r);renderExport()}catch(e){if(e.name!=='AbortError')toast('This browser blocked folder access here; files will download instead.')}}
 async function deliver(files,zipName){
- if(dirH&&await ensureDir()){try{const sub=await dirH.getDirectoryHandle('exports',{create:true});for(const[n,d]of files)await writeFile(sub,n,typeof d==='string'?d:new Blob([d]));toast(`Saved ${files.length} file${files.length>1?'s':''} to ${dirH.name}/exports`);return}catch(e){toast('Folder write failed, downloading instead')}}
- if(dl){const one=files.length===1&&/\.(csv|json|txt)$/.test(files[0][0]);try{await dl.save(one?{filename:files[0][0],data:files[0][1]}:{filename:zipName,data:zip(files)});toast('Download started')}catch(e){toast(e.code==='declined'?'Download cancelled':'Download not available here ('+(e.code||e.message)+')')}return}
- const blob=files.length===1?new Blob([files[0][1]]):zip(files),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=files.length===1?files[0][0]:zipName;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast('Download started')}
+ if(dirH&&await ensureDir()){try{const sub=await dirH.getDirectoryHandle('exports',{create:true});for(const[n,d]of files)await writeFile(sub,n,typeof d==='string'?d:new Blob([d]));toast(`Saved ${files.length} file${files.length>1?'s':''} to ${dirH.name}/exports`);return true}catch(e){toast('Folder write failed, downloading instead')}}
+ if(dl){const one=files.length===1&&/\.(csv|json|txt)$/.test(files[0][0]);try{await dl.save(one?{filename:files[0][0],data:files[0][1]}:{filename:zipName,data:zip(files)});toast('Download started');return true}catch(e){toast(e.code==='declined'?'Download cancelled':'Download not available here ('+(e.code||e.message)+')')}return}
+ const blob=files.length===1?new Blob([files[0][1]]):zip(files),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=files.length===1?files[0][0]:zipName;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast('Download started');return true}
 async function exportSPSS(kind){await flush();if(!recs.length)return toast('No records to export yet');
  const rows=rowsOf([...recs].sort((a,b)=>String(a.v.serial_no||'').localeCompare(String(b.v.serial_no||''),undefined,{numeric:true}))),base='EpiduralRCT_'+stamp();
  const all=[[base+'.sav',buildSAV(rows)],[base+'.csv',buildCSV(rows)],[base+'_syntax.sps',buildSPS(rows,base+'.csv',base+'_from_syntax.sav')],[base+'_codebook.txt',codebook()]];
  const pick={sav:[all[0]],csv:[all[1]],all}[kind]||all;await deliver(pick,base+'_SPSS.zip')}
-async function exportJSON(){await flush();await deliver([['EpiduralRCT_backup_'+stamp()+'.json',JSON.stringify({app:'epidural-rct-proforma',version:1,exported:new Date().toISOString(),records:recs},null,1)]],'backup.zip')}
+async function exportJSON(){await flush();if(await deliver([['EpiduralRCT_backup_'+stamp()+'.json',JSON.stringify({app:'epidural-rct-proforma',version:1,exported:new Date().toISOString(),records:recs},null,1)]],'backup.zip')){try{localStorage.setItem(LASTBK,String(Date.now()))}catch(e){}if(view==='list')renderList()}}
 /* schema 2 (8 Dec 2026): sensory times in minutes; delivery mode 1 SVD / 2 assisted / 3 operative */
 function migrate(r){const v=r.v;if((v._schema||1)>=2)return false;
  for(const[o,n]of[['t10_sec','t10_min'],['tmax_sec','tmax_min']]){if(v[o]!==undefined&&v[o]!==''&&(v[n]===undefined||v[n]==='')&&isFinite(+v[o]))v[n]=+(+v[o]/60).toFixed(1);delete v[o]}
@@ -505,7 +507,7 @@ function migrate(r){const v=r.v;if((v._schema||1)>=2)return false;
  v._schema=2;return true}
 async function restore(file){try{const j=JSON.parse(await file.text());const list=Array.isArray(j)?j:j.records;if(!Array.isArray(list))throw new Error('not a backup file');let add=0,upd=0,skip=0;
  for(const r of list){if(!r||!r.id||!r.v){skip++;continue}migrate(r);const ex=recs.find(x=>x.id===r.id);if(!ex){recs.push(r);add++;await store.put(r)}else if((r.updated||0)>(ex.updated||0)){Object.assign(ex,r);upd++;await store.put(r)}else skip++}
- toast(`Restore: ${add} added, ${upd} updated, ${skip} unchanged`);view==="list"?renderList():renderExport()}catch(e){toast('Could not read that file: '+e.message)}}
+ mirrorAll();toast(`Restore: ${add} added, ${upd} updated, ${skip} unchanged`);view==="list"?renderList():renderExport()}catch(e){toast('Could not read that file: '+e.message)}}
 function renderExport(){view='export';$('#chips').classList.add('hide');
  main.innerHTML=`<div class="card"><h2>Export and backup</h2><p class="sub">${recs.length} record${recs.length===1?'':'s'} on this device. Each record is saved automatically as you type.</p>
  <h3>Save folder</h3>${canPick?`<p class="note">Choose a folder on this device (for example <code>Documents/EpiduralRCT</code>). Every record is then also written there as a JSON file in <code>records/</code>, and every export goes into <code>exports/</code>.</p>
@@ -526,6 +528,64 @@ $('#bAna').onclick=async()=>{await flush();renderAnalysis();window.scrollTo(0,0)
 $('#bExport').onclick=async()=>{await flush();renderExport();window.scrollTo(0,0)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
 window.addEventListener('pagehide',flush);
+
+/* ================= RECOVERY + SAFEGUARDS ================= */
+const MIRROR='epidural_rct_mirror',TOMB='epidural_rct_deleted',LASTBK='epidural_rct_lastbackup';
+let found=null,autoFound=0;
+const lsGet=(k,d)=>{try{const x=localStorage.getItem(k);return x?JSON.parse(x):d}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+/* second copy of every record in localStorage, so a damaged database can be rebuilt */
+function mirrorSave(r){const m=lsGet(MIRROR,{});m[r.id]=JSON.parse(JSON.stringify(r));lsSet(MIRROR,m)}
+function mirrorAll(){const m=lsGet(MIRROR,{});for(const r of recs)if(!m[r.id]||(m[r.id].updated||0)<(r.updated||0))m[r.id]=r;lsSet(MIRROR,m)}
+function mirrorDel(id){const m=lsGet(MIRROR,{});delete m[id];lsSet(MIRROR,m);const t=lsGet(TOMB,[]);if(!t.includes(id)){t.push(id);lsSet(TOMB,t)}}
+/* pull anything shaped like a patient record out of any JSON value */
+function harvest(x,out,src,depth){depth=depth||0;if(!x||typeof x!=='object'||depth>5)return;
+ if(Array.isArray(x)){for(const y of x)harvest(y,out,src,depth+1);return}
+ if(typeof x.id==='string'&&x.v&&typeof x.v==='object'&&!Array.isArray(x.v)){const ex=out.get(x.id);if(!ex)out.set(x.id,{r:x,src:new Set([src])});else{ex.src.add(src);if((x.updated||0)>(ex.r.updated||0))ex.r=x}return}
+ if(Array.isArray(x.records)){harvest(x.records,out,src,depth+1);return}
+ for(const k in x)if(x[k]&&typeof x[k]==='object')harvest(x[k],out,src,depth+1)}
+function idbAll(name){return new Promise(res=>{let done=false;const fin=v=>{if(!done){done=true;res(v)}};setTimeout(()=>fin([]),4000);
+ try{const rq=indexedDB.open(name);rq.onupgradeneeded=()=>{try{rq.transaction.abort()}catch(e){}};rq.onerror=()=>fin([]);rq.onsuccess=()=>{const db=rq.result,names=[...db.objectStoreNames],vals=[];if(!names.length){db.close();return fin([])}
+  let left=names.length;for(const n of names){try{const g=db.transaction(n,'readonly').objectStore(n).getAll();g.onsuccess=()=>{vals.push(...g.result);if(--left===0){db.close();fin(vals)}};g.onerror=()=>{if(--left===0){db.close();fin(vals)}}}catch(e){if(--left===0){db.close();fin(vals)}}}}}catch(e){fin([])}})}
+async function scanBrowser(){const out=new Map();
+ harvest(recs,out,'App database');
+ for(const [st,label] of [[window.localStorage,'Browser storage'],[window.sessionStorage,'Session storage']]){try{for(let i=0;i<st.length;i++){const k=st.key(i);try{harvest(JSON.parse(st.getItem(k)),out,k===MIRROR?'Safety copy':label)}catch(e){}}}catch(e){}}
+ try{let names=[];if(indexedDB.databases)names=(await indexedDB.databases()).map(d=>d.name).filter(Boolean);if(!names.includes(DBN))names.push(DBN);
+  for(const n of names){const vals=await idbAll(n);harvest(vals,out,n===DBN?'App database':'Database '+n)}}catch(e){}
+ return out}
+async function walkDir(dir,out,path,depth){if(depth>5)return;for await(const [name,h] of dir.entries()){
+ if(h.kind==='directory'){if(!/^(node_modules|\.git|Library|AppData|\$)/.test(name))await walkDir(h,out,path+name+'/',depth+1)}
+ else if(/\.json$/i.test(name)){try{const f=await h.getFile();if(f.size<30e6)harvest(JSON.parse(await f.text()),out,'File '+path+name)}catch(e){}}}}
+async function scanFolder(useLinked){let dir=useLinked?dirH:null;try{if(useLinked){if(!await ensureDir())throw new Error('permission')}else dir=await window.showDirectoryPicker({id:'epiduralrct-recover',mode:'read'})}catch(e){if(e.name!=='AbortError')toast('This browser cannot open folders here. Use “Choose backup files” instead.');return}
+ const out=new Map();toast('Searching '+dir.name+'…');await walkDir(dir,out,dir.name+'/',0);mergeFound(out);renderRecover()}
+async function scanFiles(files){const out=new Map();for(const f of files){try{harvest(JSON.parse(await f.text()),out,'File '+f.name)}catch(e){}}mergeFound(out);renderRecover()}
+function mergeFound(m){found=found||new Map();for(const [id,x] of m){const ex=found.get(id);if(!ex)found.set(id,x);else{x.src.forEach(s=>ex.src.add(s));if((x.r.updated||0)>(ex.r.updated||0))ex.r=x.r}}}
+function classify(){const tomb=lsGet(TOMB,[]),rows=[];for(const [id,x] of (found||new Map())){const ex=recs.find(r=>r.id===id);
+ const st=!ex?(tomb.includes(id)?'deleted':'new'):((x.r.updated||0)>(ex.updated||0)?'newer':'have');rows.push({id,r:x.r,src:[...x.src].filter(s=>!(ex&&s==='App database')),st})}
+ const ord={new:0,newer:1,deleted:2,have:3};return rows.sort((a,b)=>ord[a.st]-ord[b.st]||String(a.r.v.serial_no||'').localeCompare(String(b.r.v.serial_no||''),undefined,{numeric:true}))}
+async function applyRecovery(which){const rows=classify().filter(x=>which.includes(x.st));let n=0;
+ for(const x of rows){const r=JSON.parse(JSON.stringify(x.r));migrate(r);const ex=recs.find(y=>y.id===r.id);if(ex)Object.assign(ex,r);else recs.push(r);await store.put(r);mirrorSave(r);n++}
+ if(which.includes('deleted')){const t=lsGet(TOMB,[]).filter(id=>!rows.some(x=>x.id===id));lsSet(TOMB,t)}
+ autoFound=0;toast(`${n} record${n===1?'':'s'} recovered`);renderRecover()}
+function renderRecover(){view='recover';$('#chips').classList.add('hide');const rows=classify(),c=k=>rows.filter(x=>x.st===k).length;
+ const lab={new:'Missing from list',newer:'Newer copy found',deleted:'You deleted it earlier',have:'Already in list'};
+ main.innerHTML=`<div class="card"><h2>Recover data</h2><p class="sub">Searches every place this app can reach on this device for patient records that are not in your list, and puts them back. Nothing is removed or overwritten with older data.</p>
+ <div class="bar"><button class="btn p" id="rB">Search this browser</button>${canPick?`${dirH?'<button class="btn" id="rL">Search my study folder</button>':''}<button class="btn" id="rF">Search a folder…</button>`:''}<button class="btn" id="rP">Choose backup files…</button></div>
+ <p class="note">“Search this browser” looks in the app database, the automatic safety copy and all other storage this browser keeps for this app. The folder and file options read JSON backups (EpiduralRCT_backup_….json) and patient files (records/patient_….json), for example in Downloads or WhatsApp documents.</p>
+ ${found&&!rows.length?'<h3>No patient records found here.</h3><p class="note">Try the folder or backup-file search, and see the notes below.</p>':''}${found&&rows.length?`<h3>${rows.length} record${rows.length===1?'':'s'} found</h3>${c('new')+c('newer')?`<div class="banner"><b>${c('new')+c('newer')} record${c('new')+c('newer')===1?'':'s'} can be recovered.</b> <button class="btn p" id="rGo">Recover ${c('new')+c('newer')} now</button></div>`:'<p class="note">Everything found is already in your list.</p>'}
+ ${c('deleted')?`<p class="note">${c('deleted')} record(s) were deleted on purpose earlier. <button class="btn" id="rDel">Bring those back too</button></p>`:''}
+ <div class="scroll"><table class="list"><thead><tr><th>Serial no</th><th>Group</th><th>Last saved</th><th>Status</th><th>Found in</th></tr></thead><tbody>${rows.map(x=>`<tr><td><b>${esc(x.r.v.serial_no||'(no serial)')}</b></td><td>${x.r.v.group==1?'Bup + Fentanyl':x.r.v.group==2?'Bup + Tramadol':x.r.v.group==3?'Bup only':'–'}</td><td class="note">${x.r.updated?esc(new Date(x.r.updated).toLocaleString()):'–'}</td><td>${esc(lab[x.st])}</td><td class="note">${esc(x.src.join(', ')||'App database')}</td></tr>`).join('')}</tbody></table></div>`:''}
+ </div><div class="card"><h3 style="margin-top:0">If nothing is found</h3><p class="note">A web page can only see its own browser's storage. Records will not show here if they were entered:</p><ul class="note"><li>in a different browser (for example Chrome vs the phone's built-in browser or Edge): open this file or link in that browser and tap Recover there;</li><li>in a private or incognito tab: the browser erases that data when the tab closes, and it cannot be recovered;</li><li>with the file opened from inside WhatsApp or a file viewer: open it the same way again and tap Recover, then use Export › Download JSON backup;</li><li>before “Clear browsing data” or a phone clean-up app was run.</li></ul></div>`;
+ const on=(id,f)=>{const e=$('#'+id);e&&(e.onclick=f)};
+ on('rB',async()=>{const m=await scanBrowser();found=null;mergeFound(m);renderRecover()});on('rL',()=>scanFolder(true));on('rF',()=>scanFolder(false));on('rP',()=>$('#fileMulti').click());
+ on('rGo',()=>applyRecovery(['new','newer']));on('rDel',()=>applyRecovery(['deleted']))}
+$('#fileMulti').onchange=e=>{const fs=[...e.target.files];e.target.value='';fs.length&&scanFiles(fs)};
+$('#bRec').onclick=async()=>{await flush();renderRecover();window.scrollTo(0,0)};
+async function autoCheck(){try{const m=await scanBrowser();found=null;mergeFound(m);autoFound=classify().filter(x=>x.st==='new'||x.st==='newer').length;if(autoFound&&view==='list')renderList()}catch(e){}}
+function backupBanner(){const lb=+localStorage.getItem(LASTBK)||0,changed=recs.some(r=>(r.updated||0)>lb);
+ let h=autoFound?`<div class="banner"><b>${autoFound} record${autoFound===1?' was':'s were'} found elsewhere on this device but ${autoFound===1?'is':'are'} not in your list.</b> <button class="btn p" id="bRecNow">Recover now</button></div>`:'';
+ if(recs.length&&changed&&Date.now()-lb>12*3600e3)h+=`<div class="banner">${lb?`Last backup ${esc(new Date(lb).toLocaleString())}.`:'No backup has been made on this device yet.'} Keep a copy off this browser: <button class="btn" id="bBkNow">Download backup now</button></div>`;return h}
+function bindBanner(){const a=$('#bRecNow');a&&(a.onclick=()=>{renderRecover()});const b=$('#bBkNow');b&&(b.onclick=exportJSON)}
 
 /* ================= ANALYSIS (objectives of the proposal) ================= */
 const GRP=[[1,'Bupivacaine + Fentanyl','Bup + Fentanyl'],[2,'Bupivacaine + Tramadol','Bup + Tramadol'],[3,'Bupivacaine only','Bup only']];
@@ -672,13 +732,14 @@ function demoData(){let s=12345;const r=()=>{s=(s*16807)%2147483647;return s/214
  try{idb=await openDB()}catch(e){try{localStorage.setItem('_t','1');localStorage.removeItem('_t');mode='ls'}catch(e2){mode='mem'}}
  try{recs=await store.all()||[]}catch(e){recs=[]}
  for(const r of recs)if(migrate(r))try{await store.put(r)}catch(e){}
+ mirrorAll();
  try{const h=await store.getKV('dir');if(h){dirH=h;dirOK=(await h.queryPermission({mode:'readwrite'}))==='granted'}}catch(e){}
- renderList();
+ renderList();autoCheck();
  if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
  if(window.claude&&window.claude.use){try{dl=await window.claude.use('downloads');if(view==='export')renderExport()}catch(e){}}
  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 })();
-window.__app={dataset:()=>dataset(),setDemo:x=>{anaDemo=x},VARS,buildSAV,buildCSV,buildSPS,rowsOf,get recs(){return recs},zip,calcAll};
+window.__app={scanBrowser:()=>scanBrowser(),classify:()=>classify(),autoCheck:()=>autoCheck(),get autoFound(){return autoFound},dataset:()=>dataset(),setDemo:x=>{anaDemo=x},VARS,buildSAV,buildCSV,buildSPS,rowsOf,get recs(){return recs},zip,calcAll};
 }
 </script>
 </body>
